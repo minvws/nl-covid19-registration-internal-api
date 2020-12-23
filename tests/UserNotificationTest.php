@@ -3,6 +3,7 @@
 use App\Models\UserNotification;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Crypt;
 use Laravel\Lumen\Testing\DatabaseMigrations;
 use Laravel\Lumen\Testing\DatabaseTransactions;
 
@@ -110,5 +111,26 @@ class UserNotificationTest extends TestCase
             '{"registrant":["The selected registrant is invalid."]}',
             $this->response->getContent()
         );
+    }
+
+    /**
+     * Notification data stored correctly.
+     */
+    public function testPostNotificationMessageEncrypted(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create();
+        $anHourAgo = Carbon::now()->subHour();
+        $anHourAgo->microsecond = 0;
+        $this->withoutMiddleware()->post('/notification', [
+            'datetime' => $anHourAgo->toIso8601String(),
+            'registrant' => $user->email,
+            'message' => 'This is a test message!',
+        ]);
+        /** @var UserNotification $notification */
+        $notification = UserNotification::get()->last();
+        $this->assertEquals('This is a test message!', $notification->message);
+        $this->assertNotEquals('This is a test message!', $notification->getOriginal('message'));
+        $this->assertEquals('This is a test message!', Crypt::decrypt($notification->getOriginal('message')));
     }
 }

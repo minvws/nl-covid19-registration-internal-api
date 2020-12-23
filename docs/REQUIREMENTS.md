@@ -1,12 +1,13 @@
 # TODO meer info
 
-* Simpele api voor ophalen van data
-* Zet `synchronised_at` op now() bij ophalen
+* Simpele API voor ophalen van data.
+* Zet `synchronised_at` op now() bij ophalen.
+* Maak terugkoppeling richting registrant mogelijk.
 
 ## Apache setup
 
 * Client cert authentication nodig
-* Api controleert de `SSL_CLIENT_S_DN`
+* API controleert de `SSL_CLIENT_S_DN`
 
 ## API
 

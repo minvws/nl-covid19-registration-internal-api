@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Traits\Encrypted;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,6 +35,7 @@ use Illuminate\Support\Carbon;
 class UserNotification extends Model
 {
     use HasFactory;
+    use Encrypted;
 
     /**
      * The attributes that are mass assignable.
@@ -54,6 +56,13 @@ class UserNotification extends Model
     protected $dates = [
         'registered_at',
         'read_at',
+    ];
+
+    /**
+     * @var string[]
+     */
+    protected $encrypted = [
+        'message',
     ];
 
     /**

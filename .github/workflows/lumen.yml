@@ -35,8 +35,8 @@ jobs:
         php-version: ${{ matrix.php-versions }}
         extensions: xdebug, gnupg
         tools: pecl
-    - name: Copy .env
-      run: php -r "file_exists('.env') || copy('.env.example', '.env');"
+    - name: Copy .env and set APP_KEY
+      run: sed "s/APP_KEY=/APP_KEY=`php -r "echo bin2hex(random_bytes(16));"`/" .env.example > .env
     - name: Install Dependencies
       run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
     - name: Directory Permissions
