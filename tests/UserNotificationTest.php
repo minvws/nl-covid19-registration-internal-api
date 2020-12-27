@@ -69,7 +69,7 @@ class UserNotificationTest extends TestCase
         $this->withoutMiddleware()->post('/notification');
         $this->response->assertStatus(422);
         $this->assertEquals(
-            '{"datetime":["The datetime field is required."],"registrant":["The registrant field is required."],"message":["The message field is required."]}',
+            '{"datetime":["Datetime is verplicht."],"registrant":["Registrant is verplicht."],"message":["Bericht is verplicht."]}',
             $this->response->getContent()
         );
     }
@@ -88,7 +88,7 @@ class UserNotificationTest extends TestCase
         ]);
         $this->response->assertStatus(422);
         $this->assertEquals(
-            '{"datetime":["The datetime does not match the format Y-m-d\\\\TH:i:sP."]}',
+            '{"datetime":["Datetime moet een geldig datum formaat bevatten."]}',
             $this->response->getContent()
         );
     }
@@ -108,13 +108,14 @@ class UserNotificationTest extends TestCase
         ]);
         $this->response->assertStatus(422);
         $this->assertEquals(
-            '{"registrant":["The selected registrant is invalid."]}',
+            '{"registrant":["Registrant bestaat niet."]}',
             $this->response->getContent()
         );
     }
 
     /**
      * Notification data stored correctly.
+     * @throws SodiumException
      */
     public function testPostNotificationMessageEncrypted(): void
     {
@@ -131,6 +132,6 @@ class UserNotificationTest extends TestCase
         $notification = UserNotification::get()->last();
         $this->assertEquals('This is a test message!', $notification->message);
         $this->assertNotEquals('This is a test message!', $notification->getOriginal('message'));
-        $this->assertEquals('This is a test message!', Crypt::decrypt($notification->getOriginal('message')));
+        $this->assertEquals('This is a test message!', $this->decrypt($notification->getOriginal('message')));
     }
 }

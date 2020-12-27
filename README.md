@@ -14,7 +14,7 @@ See also [project requirements](docs/REQUIREMENTS.md).
 composer install
 cp .env.example .env
 # Change DB credentials and other settings.
-# Should have same APP_KEY as Branie!
+# Should have same LOCAL_KEY as Branie!
 ```
 
 ### Application requires HTTPS Client Certificate authentication
@@ -61,3 +61,8 @@ vendor/bin/phpunit --coverage-html docs/coverage
 ```
 
 This will create the code coverage docs in `docs/coverage/index.html`
+
+## External sources
+
+Word list:
+* Dutch https://github.com/OpenTaal/opentaal-wordlist

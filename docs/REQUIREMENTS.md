@@ -1,8 +1,9 @@
 # TODO meer info
 
 * Simpele API voor ophalen van data.
-* Zet `synchronised_at` op now() bij ophalen.
+* Zet `synchronised_at` na goedkeuring.
 * Maak terugkoppeling richting registrant mogelijk.
+* Kan administrator gebruikers toevoegen.
 
 ## Apache setup
 
@@ -24,16 +25,25 @@ GET `/vaccination/{id}`
 Geeft een json object in de vorm:
 ```json
 {
-    "registration": "GPG MESSAGE",
+    "registration": "CMS S/MIME MESSAGE",
     "keyid_client": "x25519 pubkey fingerprint",
-    "keyid_server": "GnuPG pubkey fingerprint",
+    "keyid_server": "RSA certificate fingerprint",
     "synchronised_at": "ISO 8601 DateTime"
+}
+```
+
+POST `/mark/{id}`
+
+Zet de synchronised_at time en geeft als antwoord:
+```json
+{
+    "success": true
 }
 ```
 
 POST `/notification`
 
-Verwacht:
+Verwachte input:
 ```json
 {
     "registrant": "email@domain.tld",
@@ -46,5 +56,22 @@ Antwoord:
 ```json
 {
     "success": true
+}
+```
+
+POST `/administrator`
+
+Verwachte input:
+```json
+{
+    "email": "email@domain.tld",
+    "name": "Full name or other unique (entry terminal visible) identifier"
+}
+```
+Antwoord:
+```json
+{
+    "password": "Randomly generated password",
+    "2fa": "Two-factor QR code URL"
 }
 ```

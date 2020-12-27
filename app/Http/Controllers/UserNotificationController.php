@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Class VaccinationController
+ * Class UserNotificationController
  *
  * @package App\Http\Controllers
  * @author annejan@noprotocol.nl

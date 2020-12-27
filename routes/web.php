@@ -13,7 +13,11 @@
 |
 */
 
-$router->get('/vaccinations', 'VaccinationController@unsynchronised');
+$router->get('/vaccinations', 'VaccinationController@unSynchronised');
 $router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
 $router->get('/vaccination/{id}', 'VaccinationController@vaccination');
+$router->post('/mark/{id}', 'VaccinationController@markRead');
+
 $router->post('/notification', 'UserNotificationController@create');
+
+$router->post('/administrator', 'UserController@create');
