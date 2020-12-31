@@ -14,7 +14,7 @@ See also [project requirements](docs/REQUIREMENTS.md).
 composer install
 cp .env.example .env
 # Change DB credentials and other settings.
-# Should have same LOCAL_KEY as Branie!
+# Should have same LOCAL_KEY and APP_KEY as harrie-3 / Branie!
 ```
 
 ### Application requires HTTPS Client Certificate authentication
@@ -66,3 +66,12 @@ This will create the code coverage docs in `docs/coverage/index.html`
 
 Word list:
 * Dutch https://github.com/OpenTaal/opentaal-wordlist
+
+
+## Sending notifications
+
+Sending a notification to harry-3 can be done through artisan:
+
+     php artisan notification:send user@example.org "test message"
+     
+This will let the user logged in on harry-3 see the notification.

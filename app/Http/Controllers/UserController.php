@@ -49,8 +49,8 @@ class UserController extends Controller
         ])->save();
 
         return response()->json([
-            'password' => $password,
-            '2fa' => $user->twoFactorQrCodeUrl(),
+            'initial_password' => $password,
+            'otp_url' => $user->twoFactorQrCodeUrl(),
         ]);
     }
 }

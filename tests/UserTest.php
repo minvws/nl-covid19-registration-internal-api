@@ -53,8 +53,8 @@ class UserTest extends TestCase
             ]);
         $this->response->assertStatus(200);
         $data = json_decode($this->response->getContent());
-        $this->assertObjectHasAttribute('password', $data);
-        $this->assertObjectHasAttribute('2fa', $data);
+        $this->assertObjectHasAttribute('initial_password', $data);
+        $this->assertObjectHasAttribute('otp_url', $data);
 
         $this->assertCount(1, User::all());
         /** @var User $user */
@@ -76,12 +76,12 @@ class UserTest extends TestCase
                 'name' => 'Anne Jan Brouwer',
             ]);
         $data = json_decode($this->response->getContent());
-        $this->assertStringStartsWith('otpauth://totp/', $data->{'2fa'});
-        $this->assertStringContainsString('?secret=', $data->{'2fa'});
-        $this->assertStringContainsString('&issuer=', $data->{'2fa'});
-        $this->assertStringContainsString('&algorithm=SHA1&digits=6&period=30', $data->{'2fa'});
-        $this->assertStringContainsString('annejan', $data->{'2fa'});
-        $this->assertStringNotContainsString('@', $data->{'2fa'});
+        $this->assertStringStartsWith('otpauth://totp/', $data->otp_url);
+        $this->assertStringContainsString('?secret=', $data->otp_url);
+        $this->assertStringContainsString('&issuer=', $data->otp_url);
+        $this->assertStringContainsString('&algorithm=SHA1&digits=6&period=30', $data->otp_url);
+        $this->assertStringContainsString('annejan', $data->otp_url);
+        $this->assertStringNotContainsString('@', $data->otp_url);
     }
 
     /**
@@ -95,6 +95,6 @@ class UserTest extends TestCase
                 'name' => 'Anne Jan Brouwer',
             ]);
         $data = json_decode($this->response->getContent());
-        $this->assertGreaterThan(16, strlen($data->password));
+        $this->assertGreaterThan(16, strlen($data->initial_password));
     }
 }

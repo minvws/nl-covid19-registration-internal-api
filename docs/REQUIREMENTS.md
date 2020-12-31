@@ -71,7 +71,7 @@ Verwachte input:
 Antwoord:
 ```json
 {
-    "password": "Randomly generated password",
-    "2fa": "Two-factor QR code URL"
+    "initial_password": "Randomly generated password",
+    "otp_url": "Two-factor QR code URL"
 }
 ```
