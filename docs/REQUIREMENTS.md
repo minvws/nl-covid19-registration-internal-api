@@ -87,3 +87,10 @@ Antwoord:
     "otp_url": "Two-factor QR code URL"
 }
 ```
+GET `/vaccinations/count`
+
+Geeft een integer, eg `42`
+
+GET `/vaccinations/synchronised/count`
+
+Geeft een integer, eg `1337`

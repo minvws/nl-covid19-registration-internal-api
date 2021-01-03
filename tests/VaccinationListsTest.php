@@ -107,4 +107,39 @@ class VaccinationListsTest extends TestCase
             '["'.$vaccination->id.'"]', $this->response->getContent()
         );
     }
+
+    /**
+     * A listing with content.
+     *
+     * @return void
+     */
+    public function testVaccinationsCount()
+    {
+        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->assertEquals(0, $this->response->getContent());
+        Vaccination::factory()->create();
+        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->assertEquals(1, $this->response->getContent());
+        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->assertEquals(0, $this->response->getContent());
+    }
+
+    /**
+     * A count with content.
+     *
+     * @return void
+     */
+    public function testVaccinationsSynchronisedCount()
+    {
+        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->assertEquals(0, $this->response->getContent());
+        Vaccination::factory()->create([
+            'synchronised_at' => Carbon::now(),
+            'synchronised' => true,
+        ]);
+        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->assertEquals(1, $this->response->getContent());
+        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->assertEquals(0, $this->response->getContent());
+    }
 }

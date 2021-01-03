@@ -24,3 +24,6 @@ $router->post('/mark/{id}', 'VaccinationController@markRead');
 $router->post('/notification', 'UserNotificationController@create');
 
 $router->post('/administrator', 'UserController@create');
+
+$router->get('/vaccinations/count', 'VaccinationController@unSynchronisedCount');
+$router->get('/vaccinations/synchronised/count', 'VaccinationController@synchronisedCount');

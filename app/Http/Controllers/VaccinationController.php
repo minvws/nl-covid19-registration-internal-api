@@ -69,4 +69,21 @@ class VaccinationController extends Controller
             'success' => true
         ]);
     }
+
+    /**
+     * @return JsonResponse
+     */
+    public function unSynchronisedCount(): JsonResponse
+    {
+        return response()->json(Vaccination::whereSynchronised( false)->count());
+    }
+
+    /**
+     * @return JsonResponse
+     */
+    public function synchronisedCount(): JsonResponse
+    {
+        return response()->json(Vaccination::whereSynchronised(true)->count());
+    }
+
 }
