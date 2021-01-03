@@ -15,6 +15,9 @@
 
 $router->get('/vaccinations', 'VaccinationController@unSynchronised');
 $router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
+
+$router->get('/random/vaccination', 'VaccinationController@random');
+
 $router->get('/vaccination/{id}', 'VaccinationController@vaccination');
 $router->post('/mark/{id}', 'VaccinationController@markRead');
 

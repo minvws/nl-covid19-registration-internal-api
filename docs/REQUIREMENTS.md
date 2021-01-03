@@ -32,6 +32,18 @@ Geeft een json object in de vorm:
 }
 ```
 
+GET `/random/vaccination`
+
+Geeft een random ongesynct json object in de vorm:
+```json
+{
+    "registration": "CMS S/MIME MESSAGE",
+    "keyid_client": "x25519 pubkey fingerprint",
+    "keyid_server": "RSA certificate fingerprint",
+    "synchronised_at": "ISO 8601 DateTime"
+}
+```
+
 POST `/mark/{id}`
 
 Zet de synchronised_at time en geeft als antwoord:

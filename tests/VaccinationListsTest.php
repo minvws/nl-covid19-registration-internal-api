@@ -35,11 +35,12 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsListing()
     {
-        /** @var Vaccination $vacination */
-        $vaccination = Vaccination::factory()->create();
+        Vaccination::factory()->create();
         $this->withoutMiddleware()->get('/vaccinations');
+        /** @var Vaccination $vacination */
+        $vaccination = Vaccination::first();
         $this->assertEquals(
-            "[" . $vaccination->id . "]", $this->response->getContent()
+            '["' . $vaccination->id . '"]', $this->response->getContent()
         );
     }
 
@@ -50,11 +51,10 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsListingAfterSync()
     {
-        /** @var Vaccination $vacination */
-        $vaccination = Vaccination::factory()->create([
-            'synchronised_at' => Carbon::now()
+        Vaccination::factory()->create([
+            'synchronised_at' => Carbon::now(),
+            'synchronised' => true,
         ]);
-        $vaccination->save();
         $this->withoutMiddleware()->get('/vaccinations');
         $this->assertEquals(
             "[]", $this->response->getContent()
@@ -96,13 +96,15 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsSynchronisedListingAfterSync()
     {
-        $vaccination = Vaccination::factory()->create([
-            'synchronised_at' => Carbon::now()
+        Vaccination::factory()->create([
+            'synchronised_at' => Carbon::now(),
+            'synchronised' => true,
         ]);
-        $vaccination->save();
+        /** @var Vaccination $vaccination */
+        $vaccination = Vaccination::first();
         $this->withoutMiddleware()->get('/vaccinations/synchronised');
         $this->assertEquals(
-            "[".$vaccination->id."]", $this->response->getContent()
+            '["'.$vaccination->id.'"]', $this->response->getContent()
         );
     }
 }

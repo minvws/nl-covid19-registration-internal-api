@@ -14,6 +14,7 @@ use Carbon\Carbon;
  * @property string $registration
  * @property string $keyid_server
  * @property string $keyid_client
+ * @property bool $synchronised
  * @property Carbon|null $synchronised_at
  * @method static Builder|Vaccination newModelQuery()
  * @method static Builder|Vaccination newQuery()
@@ -23,6 +24,7 @@ use Carbon\Carbon;
  * @method static Builder|Vaccination whereKeyidClient($value)
  * @method static Builder|Vaccination whereKeyidServer($value)
  * @method static Builder|Vaccination whereSynchronisedAt($value)
+ * @method static Builder|Vaccination whereSynchronised($value)
  */
 class Vaccination extends Model
 {
@@ -32,6 +34,14 @@ class Vaccination extends Model
      * @var bool
      */
     public $timestamps = false;
+    /**
+     * @var string
+     */
+    protected $primaryKey = "id";
+    /**
+     * @var bool
+     */
+    public $incrementing = false;
 
     /**
      * The attributes that should be mutated to dates.

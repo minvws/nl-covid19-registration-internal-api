@@ -19,7 +19,7 @@ class VaccinationController extends Controller
      */
     public function unSynchronised(): JsonResponse
     {
-        return response()->json(Vaccination::whereNull('synchronised_at')->pluck('id'));
+        return response()->json(Vaccination::whereSynchronised( false)->pluck('id'));
     }
 
     /**
@@ -27,31 +27,43 @@ class VaccinationController extends Controller
      */
     public function synchronised(): JsonResponse
     {
-        return response()->json(Vaccination::whereNotNull('synchronised_at')->pluck('id'));
+        return response()->json(Vaccination::whereSynchronised(true)->pluck('id'));
     }
 
     /**
-     * @param int $id
+     * @param string $id
      * @return JsonResponse
      */
-    public function vaccination(int $id): JsonResponse
+    public function vaccination(string $id): JsonResponse
     {
-        $vaccination = Vaccination::findOrFail($id);
+        $vaccination = Vaccination::whereId($id)->firstOrFail();
         return response()->json($vaccination);
     }
 
     /**
-     * @param int $id
      * @return JsonResponse
      */
-    public function markRead(int $id): JsonResponse
+    public function random(): JsonResponse
+    {
+        $vaccination = Vaccination::whereSynchronised( false)
+            ->inRandomOrder()
+            ->firstOrFail();
+        return response()->json($vaccination);
+    }
+
+    /**
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function markRead(string $id): JsonResponse
     {
         /** @var Vaccination $vaccination */
-        $vaccination = Vaccination::findOrFail($id);
-        if ($vaccination->synchronised_at !== null) {
+        $vaccination = Vaccination::whereId($id)->firstOrFail();
+        if ($vaccination->synchronised) {
             abort(409);
         }
         $vaccination->synchronised_at = Carbon::now();
+        $vaccination->synchronised = true;
         $vaccination->save();
         return response()->json([
             'success' => true
