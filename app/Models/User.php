@@ -115,4 +115,22 @@ class User extends Model
         }
         return $pw;
     }
+
+    /**
+     * @param string $value
+     * @return void
+     */
+    public function setEmailAttribute(string $value)
+    {
+        $this->attributes['email'] = strtolower($value);
+    }
+
+    /**
+     * @param string $value
+     * @return string
+     */
+    public function getEmailAttribute(string $value): string
+    {
+        return strtolower($value);
+    }
 }

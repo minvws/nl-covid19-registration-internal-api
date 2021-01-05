@@ -4,6 +4,7 @@
 use App\Models\UserNotification;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Lumen\Testing\DatabaseMigrations;
 use Laravel\Lumen\Testing\DatabaseTransactions;
 
@@ -96,5 +97,18 @@ class UserTest extends TestCase
             ]);
         $data = json_decode($this->response->getContent());
         $this->assertGreaterThan(16, strlen($data->initial_password));
+    }
+
+    /**
+     * Make sure emails are always lowercase
+     */
+    public function testEmailLowercase(): void
+    {
+        $user = User::create([
+            'email' => 'Brouwer@AnneJan.com',
+            'name' => 'Anne Jan Brouwer',
+            'password' => Hash::make('password'),
+        ]);
+        $this->assertEquals('brouwer@annejan.com', $user->email);
     }
 }
