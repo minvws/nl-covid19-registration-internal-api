@@ -9,14 +9,14 @@
         "ext-json": "*",
         "ext-sodium": "*",
         "laravel/fortify": "^1.7",
-        "laravel/lumen-framework": "^8.2",
-        "nunomaduro/larastan": "^0.6.11"
+        "laravel/lumen-framework": "^8.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.13",
         "mockery/mockery": "^1.4",
         "pestphp/pest": "^0.3.19",
-        "phpunit/phpunit": "^9.5"
+        "phpunit/phpunit": "^9.5",
+        "nunomaduro/larastan": "^0.6.11"
     },
     "autoload": {
         "psr-4": {
