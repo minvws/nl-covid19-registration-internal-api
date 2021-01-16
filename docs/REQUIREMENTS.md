@@ -71,6 +71,58 @@ Antwoord:
 }
 ```
 
+GET `/vaccinations/count`
+
+Geeft een integer, eg `42`
+
+GET `/vaccinations/synchronised/count`
+
+Geeft een integer, eg `1337`
+
+## Account requests
+
+GET `/account_requests/count`
+
+Geeft een integer, eg `42`
+
+GET `/account_requests/synchronised/count`
+
+Geeft een integer, eg `1337`
+
+GET `/account_request/{id}`
+
+Geeft een json object in de vorm:
+```json
+{
+    "registration": "CMS S/MIME MESSAGE",
+    "keyid_client": "x25519 pubkey fingerprint",
+    "keyid_server": "RSA certificate fingerprint",
+    "synchronised_at": "ISO 8601 DateTime"
+}
+```
+
+GET `/random/account_request`
+
+Geeft een random ongesynct json object in de vorm:
+```json
+{
+    "registration": "CMS S/MIME MESSAGE",
+    "keyid_client": "x25519 pubkey fingerprint",
+    "keyid_server": "RSA certificate fingerprint",
+    "synchronised_at": "ISO 8601 DateTime"
+}
+```
+
+POST `/account_request/mark/{id}`
+
+Zet de synchronised_at time en geeft als antwoord:
+```json
+{
+    "success": true
+}
+```
+## Administrator
+
 POST `/administrator`
 
 Verwachte input:
@@ -87,10 +139,3 @@ Antwoord:
     "otp_url": "Two-factor QR code URL"
 }
 ```
-GET `/vaccinations/count`
-
-Geeft een integer, eg `42`
-
-GET `/vaccinations/synchronised/count`
-
-Geeft een integer, eg `1337`

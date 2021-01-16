@@ -25,7 +25,7 @@ class ClientCertMiddleware
         if (!$request->secure()) {
             abort(403);
         }
-        if ($request->server('SSL_CLIENT_S_DN') !== env('SSL_CLIENT_CERT')) {
+        if ($request->server('SSL_CLIENT_S_DN') !== env('H5_CLIENT_CN')) {
             abort(401);
         }
         return $next($request);
