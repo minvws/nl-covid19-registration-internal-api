@@ -1,8 +1,11 @@
 <?php
 
+namespace Tests;
+
 use App\Models\UserNotification;
 use App\Models\User;
 use Carbon\Carbon;
+use Faker\Factory;
 use Illuminate\Support\Facades\Crypt;
 use Laravel\Lumen\Testing\DatabaseMigrations;
 use Laravel\Lumen\Testing\DatabaseTransactions;
@@ -14,7 +17,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class UserNotificationTest extends TestCase
 {
-    use DatabaseMigrations, DatabaseTransactions;
+    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     /**
      * Assert the UserNotification is targeted at a User.
@@ -69,7 +73,8 @@ class UserNotificationTest extends TestCase
         $this->withoutMiddleware()->post('/notification');
         $this->response->assertStatus(422);
         $this->assertEquals(
-            '{"datetime":["Datetime is verplicht."],"registrant":["Registrant is verplicht."],"message":["Bericht is verplicht."]}',
+            '{"datetime":["Datetime is verplicht."],"registrant":["Registrant is verplicht."],' .
+            '"message":["Bericht is verplicht."]}',
             $this->response->getContent()
         );
     }
@@ -98,7 +103,7 @@ class UserNotificationTest extends TestCase
      */
     public function testPostNotificationWrongEmail(): void
     {
-        $faker = Faker\Factory::create();
+        $faker = Factory::create();
         User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $this->withoutMiddleware()->post('/notification', [

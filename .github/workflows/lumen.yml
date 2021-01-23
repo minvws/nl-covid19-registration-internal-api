@@ -50,7 +50,7 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
-      run: vendor/bin/pest
+      run: vendor/bin/phpunit --coverage-text
     - name: Static analysis with PHPStan
       env:
         DB_CONNECTION: pgsql
@@ -60,3 +60,5 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
       run: vendor/bin/phpstan analyse
+    - name: Coding style PSR12 Check
+      run: vendor/bin/phpcs

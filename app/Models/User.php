@@ -81,39 +81,9 @@ class User extends Model
     {
         return app(TwoFactorAuthenticationProvider::class)->qrCodeUrl(
             config('app.name'),
-            substr($this->email, 0, (int)strpos($this->email,'@')),
+            substr($this->email, 0, (int)strpos($this->email, '@')),
             decrypt((string)$this->two_factor_secret)
         );
-    }
-
-
-    /**
-     * Generate xkcd style password from resources/lang/{locale}/wordlist.txt
-     * http://xkcd.com/936/
-     *
-     * @return string
-     * @throws RuntimeException
-     * @throws Exception
-     */
-    public static function password(): string
-    {
-        $lines = file(resource_path('lang/'.config('app.locale').'/wordlist.txt'), FILE_IGNORE_NEW_LINES);
-        if ($lines === false) {
-            throw new RuntimeException('Wordlist not found!');
-        }
-        $length = count($lines);
-        $pw = '';
-        for ($i = 1; $i <= 4; $i++) {
-            $plain = FALSE;
-            while (!$plain) {
-                $key = random_int(0, $length);
-                if ((preg_match("/^[a-zA-Z0-9\-]+$/", $lines[$key]) == 1)) {
-                    $plain = TRUE;
-                    $pw = $pw . ucwords($lines[$key]);
-                }
-            }
-        }
-        return $pw;
     }
 
     /**

@@ -6,7 +6,8 @@ use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Console\Command;
 
-class SendNotificationCommand extends Command {
+class SendNotificationCommand extends Command
+{
 
     /**
      * The console command name.
@@ -46,5 +47,4 @@ class SendNotificationCommand extends Command {
             'registered_at' => (new \DateTime())->format('Y-m-d\TH:i:sP'),
         ]);
     }
-
 }

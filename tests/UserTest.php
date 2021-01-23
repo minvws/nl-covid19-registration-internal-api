@@ -1,5 +1,6 @@
 <?php
 
+namespace Tests;
 
 use App\Models\UserNotification;
 use App\Models\User;
@@ -15,7 +16,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class UserTest extends TestCase
 {
-    use DatabaseMigrations, DatabaseTransactions;
+    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     /**
      * Assert the User can have UserNotifications.

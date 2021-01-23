@@ -29,7 +29,7 @@ class AccountRequestController extends Controller
      */
     public function random(): JsonResponse
     {
-        $accountRequest = AccountRequest::whereSynchronised( false)
+        $accountRequest = AccountRequest::whereSynchronised(false)
             ->inRandomOrder()
             ->firstOrFail();
         return response()->json($accountRequest);
@@ -59,7 +59,7 @@ class AccountRequestController extends Controller
      */
     public function unSynchronisedCount(): JsonResponse
     {
-        return response()->json(AccountRequest::whereSynchronised( false)->count());
+        return response()->json(AccountRequest::whereSynchronised(false)->count());
     }
 
     /**
@@ -69,5 +69,4 @@ class AccountRequestController extends Controller
     {
         return response()->json(AccountRequest::whereSynchronised(true)->count());
     }
-
 }

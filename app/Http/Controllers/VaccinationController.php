@@ -19,7 +19,7 @@ class VaccinationController extends Controller
      */
     public function unSynchronised(): JsonResponse
     {
-        return response()->json(Vaccination::whereSynchronised( false)->pluck('id'));
+        return response()->json(Vaccination::whereSynchronised(false)->pluck('id'));
     }
 
     /**
@@ -45,7 +45,7 @@ class VaccinationController extends Controller
      */
     public function random(): JsonResponse
     {
-        $vaccination = Vaccination::whereSynchronised( false)
+        $vaccination = Vaccination::whereSynchronised(false)
             ->inRandomOrder()
             ->firstOrFail();
         return response()->json($vaccination);
@@ -75,7 +75,7 @@ class VaccinationController extends Controller
      */
     public function unSynchronisedCount(): JsonResponse
     {
-        return response()->json(Vaccination::whereSynchronised( false)->count());
+        return response()->json(Vaccination::whereSynchronised(false)->count());
     }
 
     /**
@@ -85,5 +85,4 @@ class VaccinationController extends Controller
     {
         return response()->json(Vaccination::whereSynchronised(true)->count());
     }
-
 }

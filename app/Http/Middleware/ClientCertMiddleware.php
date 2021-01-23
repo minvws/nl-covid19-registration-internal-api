@@ -20,11 +20,27 @@ class ClientCertMiddleware
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next)
     {
+        // HTTPS only
         if (!$request->secure()) {
             abort(403);
         }
+
+        // Make sure client SSL cert verification succeeded
+        $verified = $request->server('SSL_CLIENT_VERIFY');
+        if (!is_string($verified)) {
+            $verified = "FAILURE";
+        }
+        if ($verified !== 'SUCCESS') {
+            $msg = __('Apache client cert check not passed');
+            if (!is_string($msg)) {
+                $msg = "";
+            }
+            abort(412, $msg);
+        }
+
+        // Make sure we got a correct name in the certificate
         if ($request->server('SSL_CLIENT_S_DN') !== env('H5_CLIENT_CN')) {
             abort(401);
         }

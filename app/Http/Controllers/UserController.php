@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Providers\Google2FA;
 use App\Providers\TwoFactorAuthenticationProvider;
+use App\Services\HorseBatteryService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,6 +19,25 @@ use Illuminate\Validation\ValidationException;
  */
 class UserController extends Controller
 {
+    /** @var HorseBatteryService */
+    protected $horseBatteryService;
+    /** @var TwoFactorAuthenticationProvider */
+    protected $authenticationProvider;
+
+    /**
+     * UserController constructor.
+     *
+     * @param HorseBatteryService $horseBatteryService
+     * @param TwoFactorAuthenticationProvider $authenticationProvider
+     */
+    public function __construct(
+        HorseBatteryService $horseBatteryService,
+        TwoFactorAuthenticationProvider $authenticationProvider
+    ) {
+        $this->horseBatteryService = $horseBatteryService;
+        $this->authenticationProvider = $authenticationProvider;
+    }
+
     /**
      * @param Request $request
      * @return JsonResponse
@@ -32,7 +51,8 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email',
         ]);
 
-        $password = User::password();
+        $password = $this->horseBatteryService->generate();
+
         /** @var User $user */
         $user = User::create([
             "email" => $request->get('email'),
@@ -41,9 +61,8 @@ class UserController extends Controller
             "is_admin" => true
         ]);
 
-        $provider = new TwoFactorAuthenticationProvider(new Google2FA);
         $user->forceFill([
-            'two_factor_secret' => encrypt($provider->generateSecretKey()),
+            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
             'two_factor_recovery_codes' => null,
             'onboarded' => true,
         ])->save();

@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests;
+
 use App\Models\AccountRequest;
 use Carbon\Carbon;
 use Laravel\Lumen\Testing\DatabaseMigrations;
@@ -12,7 +14,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class AccountRequestListsTest extends TestCase
 {
-    use DatabaseMigrations, DatabaseTransactions;
+    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     /**
      * A listing with content.

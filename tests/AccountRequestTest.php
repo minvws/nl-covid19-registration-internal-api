@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests;
+
 use App\Models\AccountRequest;
 use Carbon\Carbon;
 use Faker\Factory;
@@ -13,7 +15,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class AccountRequestTest extends TestCase
 {
-    use DatabaseMigrations, DatabaseTransactions;
+    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     /**
      * A simple get.
@@ -22,8 +25,8 @@ class AccountRequestTest extends TestCase
      */
     public function testAccountRequestNotExisting()
     {
-        $faker = Faker\Factory::create();
-        $this->withoutMiddleware()->get('/account_request/'. $faker->uuid);
+        $faker = Factory::create();
+        $this->withoutMiddleware()->get('/account_request/' . $faker->uuid);
         $this->response->assertStatus(404);
     }
 
@@ -61,7 +64,7 @@ class AccountRequestTest extends TestCase
         AccountRequest::factory()->create();
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
-        $this->withoutMiddleware()->get('/account_request/'.$accountRequest->id);
+        $this->withoutMiddleware()->get('/account_request/' . $accountRequest->id);
         $data = json_decode($this->response->getContent());
         $this->assertEquals($accountRequest->id, $data->id);
         $this->assertEquals($accountRequest->registration, $data->registration);
@@ -102,7 +105,7 @@ class AccountRequestTest extends TestCase
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
         $this->assertNull($accountRequest->synchronised_at);
-        $this->withoutMiddleware()->get('/account_request/'.$accountRequest->id);
+        $this->withoutMiddleware()->get('/account_request/' . $accountRequest->id);
         $accountRequest = AccountRequest::findOrFail($accountRequest->id);
         $this->assertNull($accountRequest->synchronised_at);
         $this->assertFalse($accountRequest->synchronised);
@@ -119,7 +122,7 @@ class AccountRequestTest extends TestCase
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
         $this->assertNull($accountRequest->synchronised_at);
-        $this->withoutMiddleware()->post('/account_request/mark/'.$accountRequest->id);
+        $this->withoutMiddleware()->post('/account_request/mark/' . $accountRequest->id);
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $accountRequest = AccountRequest::findOrFail($accountRequest->id);
         $this->assertTrue($accountRequest->synchronised);
@@ -138,7 +141,7 @@ class AccountRequestTest extends TestCase
     public function testMarkAccountRequestNotExisting()
     {
         $faker = Factory::create();
-        $this->withoutMiddleware()->post('/account_request/mark/'.$faker->uuid);
+        $this->withoutMiddleware()->post('/account_request/mark/' . $faker->uuid);
         $this->response->assertStatus(404);
     }
 
@@ -155,7 +158,7 @@ class AccountRequestTest extends TestCase
         ]);
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
-        $this->withoutMiddleware()->post('/account_request/mark/'.($accountRequest->id));
+        $this->withoutMiddleware()->post('/account_request/mark/' . ($accountRequest->id));
         $this->response->assertStatus(409);
     }
 }

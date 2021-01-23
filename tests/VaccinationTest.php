@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests;
+
 use App\Models\Vaccination;
 use Carbon\Carbon;
 use Faker\Factory;
@@ -13,7 +15,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class VaccinationTest extends TestCase
 {
-    use DatabaseMigrations, DatabaseTransactions;
+    use DatabaseMigrations;
+    use DatabaseTransactions;
 
     /**
      * A simple get.
@@ -22,8 +25,8 @@ class VaccinationTest extends TestCase
      */
     public function testVaccinationNotExisting()
     {
-        $faker = Faker\Factory::create();
-        $this->withoutMiddleware()->get('/vaccination/'. $faker->uuid);
+        $faker = Factory::create();
+        $this->withoutMiddleware()->get('/vaccination/' . $faker->uuid);
         $this->response->assertStatus(404);
     }
 
@@ -61,7 +64,7 @@ class VaccinationTest extends TestCase
         Vaccination::factory()->create();
         /** @var Vaccination $vacination */
         $vaccination = Vaccination::firstOrFail();
-        $this->withoutMiddleware()->get('/vaccination/'.$vaccination->id);
+        $this->withoutMiddleware()->get('/vaccination/' . $vaccination->id);
         $data = json_decode($this->response->getContent());
         $this->assertEquals($vaccination->id, $data->id);
         $this->assertEquals($vaccination->registration, $data->registration);
@@ -102,7 +105,7 @@ class VaccinationTest extends TestCase
         /** @var Vaccination $vacination */
         $vaccination = Vaccination::firstOrFail();
         $this->assertNull($vaccination->synchronised_at);
-        $this->withoutMiddleware()->get('/vaccination/'.$vaccination->id);
+        $this->withoutMiddleware()->get('/vaccination/' . $vaccination->id);
         $vaccination = Vaccination::findOrFail($vaccination->id);
         $this->assertNull($vaccination->synchronised_at);
         $this->assertFalse($vaccination->synchronised);
@@ -119,7 +122,7 @@ class VaccinationTest extends TestCase
         /** @var Vaccination $vacination */
         $vaccination = Vaccination::firstOrFail();
         $this->assertNull($vaccination->synchronised_at);
-        $this->withoutMiddleware()->post('/mark/'.$vaccination->id);
+        $this->withoutMiddleware()->post('/mark/' . $vaccination->id);
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $vaccination = Vaccination::findOrFail($vaccination->id);
         $this->assertTrue($vaccination->synchronised);
@@ -138,7 +141,7 @@ class VaccinationTest extends TestCase
     public function testMarkVaccinationNotExisting()
     {
         $faker = Factory::create();
-        $this->withoutMiddleware()->post('/mark/'.$faker->uuid);
+        $this->withoutMiddleware()->post('/mark/' . $faker->uuid);
         $this->response->assertStatus(404);
     }
 
@@ -155,7 +158,7 @@ class VaccinationTest extends TestCase
         ]);
         /** @var Vaccination $vacination */
         $vaccination = Vaccination::firstOrFail();
-        $this->withoutMiddleware()->post('/mark/'.($vaccination->id));
+        $this->withoutMiddleware()->post('/mark/' . ($vaccination->id));
         $this->response->assertStatus(409);
     }
 }
