@@ -43,7 +43,7 @@ class UserNotificationTest extends TestCase
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->toIso8601String(),
+            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);
@@ -107,7 +107,7 @@ class UserNotificationTest extends TestCase
         User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->toIso8601String(),
+            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
             'registrant' => $faker->unique()->email,
             'message' => 'This is a test message!',
         ]);
@@ -129,7 +129,7 @@ class UserNotificationTest extends TestCase
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->toIso8601String(),
+            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);

@@ -24,7 +24,7 @@ class UserNotificationController extends Controller
     public function create(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'datetime' => 'required|date_format:Y-m-d\TH:i:sP',
+            'datetime' => 'required|date_format:Y-m-d\TH:i:s.uP',
             'registrant' => 'required|email|exists:users,email',
             'message' => 'required',
         ]);
