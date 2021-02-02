@@ -24,9 +24,13 @@ class UserNotificationController extends Controller
     public function create(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'datetime' => 'required|date_format:Y-m-d\TH:i:s.uP',
+            'datetime' => 'required|date_format:Y-m-d\TH:i:sP',
             'registrant' => 'required|email|exists:users,email',
             'message' => 'required',
+            'source' => 'nullable|string',
+            'source_row' => 'nullable|string',
+            'source_filename' => 'nullable|string',
+            'source_submitted_at' => 'nullable|date_format:Y-m-d\TH:i:sP',
         ]);
 
         $user = User::whereEmail($request->get('registrant'))->firstOrFail();
@@ -34,6 +38,10 @@ class UserNotificationController extends Controller
             'message' => $request->get('message'),
             'user_id' => $user->id,
             'registered_at' => $request->get('datetime'),
+            'source' => $request->get('source'),
+            'source_row' => $request->get('source_row'),
+            'source_filename' => $request->get('source_filename'),
+            'source_submitted_at' => $request->get('source_submitted_at'),
         ]);
 
         return response()->json([

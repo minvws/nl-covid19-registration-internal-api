@@ -17,7 +17,7 @@ use Illuminate\Support\Carbon;
  * @property int $user_id
  * @property string $message
  * @property Carbon $registered_at
- * @property Carbon|null $read_at
+ * @property Carbon|null $resolved_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User $user
@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @method static Builder|UserNotification whereCreatedAt($value)
  * @method static Builder|UserNotification whereId($value)
  * @method static Builder|UserNotification whereMessage($value)
- * @method static Builder|UserNotification whereReadAt($value)
+ * @method static Builder|UserNotification whereResolvedAt($value)
  * @method static Builder|UserNotification whereRegisteredAt($value)
  * @method static Builder|UserNotification whereUpdatedAt($value)
  * @method static Builder|UserNotification whereUserId($value)
@@ -40,25 +40,31 @@ class UserNotification extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var string[]
      */
     protected $fillable = [
         'user_id',
         'message',
         'registered_at',
+        'source',
+        'source_row',
+        'source_filename',
+        'source_submitted_at',
     ];
 
     /**
      * The attributes that should be mutated to dates.
      *
-     * @var array
+     * @var string[]
      */
     protected $dates = [
         'registered_at',
-        'read_at',
+        'resolved_at',
     ];
 
     /**
+     * Attributes to be encrypted with sodium secretbox at rest.
+     *
      * @var string[]
      */
     protected $encrypted = [

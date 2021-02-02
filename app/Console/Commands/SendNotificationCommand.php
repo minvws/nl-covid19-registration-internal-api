@@ -45,6 +45,7 @@ class SendNotificationCommand extends Command
             'message' => $message,
             'user_id' => $user->id,
             'registered_at' => (new \DateTime())->format('Y-m-d\TH:i:sP'),
+            'source' => 'console'
         ]);
     }
 }

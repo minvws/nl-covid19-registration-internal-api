@@ -34,7 +34,7 @@ class UserNotificationTest extends TestCase
     }
 
     /**
-     * Notification data stored correctly.
+     * Notification data stored correctly, without optional fields.
      */
     public function testPostNotification(): void
     {
@@ -43,7 +43,7 @@ class UserNotificationTest extends TestCase
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
+            'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);
@@ -61,6 +61,57 @@ class UserNotificationTest extends TestCase
         $this->assertEquals(
             $anHourAgo,
             $user->userNotifications->first()->registered_at,
+        );
+    }
+
+    /**
+     * Notification data stored correctly, with optional fields.
+     */
+    public function testPostNotificationWithOptional(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create();
+        $anHourAgo = Carbon::now()->subHour();
+        $anHourAgo->microsecond = 0;
+        $this->withoutMiddleware()->post('/notification', [
+            'datetime' => $anHourAgo->toIso8601String(),
+            'registrant' => $user->email,
+            'message' => 'This is a test message!',
+            'source' => 'test',
+            'source_row' => '1337',
+            'source_filename' => 'test filename',
+            'source_submitted_at' => $anHourAgo->toIso8601String(),
+        ]);
+        $this->response->assertStatus(200);
+        $this->assertEquals(
+            '{"success":true}',
+            $this->response->getContent()
+        );
+        $user = User::find($user->id);
+        $this->assertNotEmpty($user->userNotifications);
+        $this->assertEquals(
+            'This is a test message!',
+            $user->userNotifications->first()->message
+        );
+        $this->assertEquals(
+            $anHourAgo,
+            $user->userNotifications->first()->registered_at,
+        );
+        $this->assertEquals(
+            'test',
+            $user->userNotifications->first()->source
+        );
+        $this->assertEquals(
+            '1337',
+            $user->userNotifications->first()->source_row
+        );
+        $this->assertEquals(
+            'test filename',
+            $user->userNotifications->first()->source_filename
+        );
+        $this->assertEquals(
+            $anHourAgo,
+            $user->userNotifications->first()->source_submitted_at,
         );
     }
 
@@ -107,7 +158,7 @@ class UserNotificationTest extends TestCase
         User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
+            'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $faker->unique()->email,
             'message' => 'This is a test message!',
         ]);
@@ -129,7 +180,7 @@ class UserNotificationTest extends TestCase
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
         $this->withoutMiddleware()->post('/notification', [
-            'datetime' => $anHourAgo->format('Y-m-d\TH:i:s.uP'),
+            'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);
