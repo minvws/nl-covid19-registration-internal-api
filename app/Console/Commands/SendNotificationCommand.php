@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class SendNotificationCommand extends Command
 {
@@ -47,5 +48,7 @@ class SendNotificationCommand extends Command
             'registered_at' => (new \DateTime())->format('Y-m-d\TH:i:sP'),
             'source' => 'console'
         ]);
+
+        Log::info("sending notification to " . $user->id);
     }
 }

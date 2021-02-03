@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -43,6 +44,8 @@ class UserNotificationController extends Controller
             'source_filename' => $request->get('source_filename'),
             'source_submitted_at' => $request->get('source_submitted_at'),
         ]);
+
+        Log::info("created new notification for " . $user->id);
 
         return response()->json([
             'success' => true

@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -66,6 +67,8 @@ class UserController extends Controller
             'two_factor_recovery_codes' => null,
             'onboarded' => true,
         ])->save();
+
+        Log::info("created new user " . $user->id);
 
         return response()->json([
             'initial_password' => $password,

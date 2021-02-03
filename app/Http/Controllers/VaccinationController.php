@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Vaccination;
 use Illuminate\Http\JsonResponse;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Class VaccinationController
@@ -65,6 +66,9 @@ class VaccinationController extends Controller
         $vaccination->synchronised_at = Carbon::now();
         $vaccination->synchronised = true;
         $vaccination->save();
+
+        Log::info("marking vaccination as read " . $vaccination->id);
+
         return response()->json([
             'success' => true
         ]);
