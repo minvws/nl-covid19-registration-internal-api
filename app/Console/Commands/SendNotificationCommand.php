@@ -7,6 +7,10 @@ use App\Models\UserNotification;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+/*
+ * This command will create a notification, which can be picked up by users on brba.nl.
+ */
+
 class SendNotificationCommand extends Command
 {
 

@@ -50,9 +50,10 @@ class UserTest extends TestCase
     {
         $this->assertEquals(0, User::count());
         $this->withoutMiddleware()
-            ->post('/administrator', [
+            ->post('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
+                'is_admin' => true,
             ]);
         $this->response->assertStatus(200);
         $data = json_decode($this->response->getContent());
@@ -74,9 +75,10 @@ class UserTest extends TestCase
     public function test2faUrl(): void
     {
         $this->withoutMiddleware()
-            ->post('/administrator', [
+            ->post('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
+                'is_admin' => true,
             ]);
         $data = json_decode($this->response->getContent());
         $this->assertStringStartsWith('otpauth://totp/', $data->otp_url);
@@ -93,9 +95,10 @@ class UserTest extends TestCase
     public function testPasswordNotEmpty(): void
     {
         $this->withoutMiddleware()
-            ->post('/administrator', [
+            ->post('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
+                'is_admin' => true,
             ]);
         $data = json_decode($this->response->getContent());
         $this->assertGreaterThan(16, strlen($data->initial_password));

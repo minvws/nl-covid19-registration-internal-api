@@ -60,7 +60,9 @@ Verwachte input:
 {
     "registrant": "email@domain.tld",
     "datetime": "ISO 8601 DateTime",
-    "message": "Freeform text"
+    "message": {
+        "message: "Freeform text"
+    }
 }
 ```
 

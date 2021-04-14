@@ -8,7 +8,7 @@ use Illuminate\Contracts\Encryption\EncryptException;
 use SodiumException;
 
 /**
- * Trait Encrypted
+ * Trait Encrypted. Allows to encrypt model attributes at rest.
  *
  * @author annejan@noprotocol.nl
  * @package App\Models\Traits

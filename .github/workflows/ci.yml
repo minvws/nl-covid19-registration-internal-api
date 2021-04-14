@@ -1,4 +1,4 @@
-name: Lumen
+name: Continous Integration
 
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
-      run: vendor/bin/phpunit --coverage-text
+      run: vendor/bin/phpunit --coverage-clover bananie_php_clover.xml
     - name: Static analysis with PHPStan
       env:
         DB_CONNECTION: pgsql
@@ -62,3 +62,15 @@ jobs:
       run: vendor/bin/phpstan analyse
     - name: Coding style PSR12 Check
       run: vendor/bin/phpcs
+    - name: Generate badge svg
+      run: vendor/bin/php-coverage-badger bananie_php_clover.xml bananie_php_code_coverage.svg
+    - name: Copy code coverage to reporting server
+      # This uploads _two_ files because it looks like this software doesn't understand one and is not tested for it.
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.reporting_ssh_host }}
+        username: ${{ secrets.reporting_ssh_user }}
+        key: ${{ secrets.reporting_ssh_key }}
+        port: "22"
+        source: "bananie_php_code_coverage.svg,README.md"
+        target: "~/html/badges/"

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Traits\Encrypted;
-use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +10,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use App\Providers\TwoFactorAuthenticationProvider;
-use RuntimeException;
 
 /**
  * App\Models\User
@@ -23,6 +21,10 @@ use RuntimeException;
  * @property bool $onboarded
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property bool $synchronised
+ * @property Carbon|null $synchronised_at
+ * @property int|null $created_by
+ * @property bool $active
  * @property-read Collection|UserNotification[] $userNotifications
  * @property-read int|null $user_notifications_count
  * @method static Builder|User newModelQuery()
@@ -36,6 +38,8 @@ use RuntimeException;
  * @method static Builder|User whereIsAdmin($value)
  * @method static Builder|User whereOnboarded($value)
  * @method static Builder|User whereUpdatedAt($value)
+ * @method static Builder|User whereSynchronisedAt($value)
+ * @method static Builder|User whereSynchronised($value)
  */
 class User extends Model
 {
@@ -61,6 +65,15 @@ class User extends Model
      */
     protected $encrypted = [
         'name',
+    ];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+    protected $dates = [
+        'synchronised_at'
     ];
 
     /**

@@ -6,7 +6,9 @@ use Closure;
 use Illuminate\Http\Request;
 
 /**
- * Class ClientCertMiddleware
+ * Class ClientCertMiddleware. This wil check for a client TLS certificate from the caller and see
+ * if it mathes the correct client common name. This ensures authentication between this API and
+ * clients.
  *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl

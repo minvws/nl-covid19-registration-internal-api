@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Providers\TwoFactorAuthenticationProvider;
 use App\Services\HorseBatteryService;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -50,6 +51,7 @@ class UserController extends Controller
         $this->validate($request, [
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email',
+            'is_admin' => 'required',
         ]);
 
         $password = $this->horseBatteryService->generate();
@@ -59,7 +61,7 @@ class UserController extends Controller
             "email" => $request->get('email'),
             "name" => $request->get('name'),
             "password" => Hash::make($password),
-            "is_admin" => true
+            "is_admin" => $request->is_admin,
         ]);
 
         $user->forceFill([
@@ -74,5 +76,125 @@ class UserController extends Controller
             'initial_password' => $password,
             'otp_url' => $user->twoFactorQrCodeUrl(),
         ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function reset(Request $request): JsonResponse
+    {
+         $this->validate($request, [
+             'id' => 'required|exists:users',
+         ]);
+
+        /** @var User|null $user */
+        $user = User::where("id", $request->user_id)->first();
+        if (is_null($user)) {
+            return response()->json(['msg' => 'Invalid payload'], 422);
+        }
+
+        $password = $this->horseBatteryService->generate();
+
+        $user->forceFill([
+            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
+            'two_factor_recovery_codes' => null,
+            'password' => Hash::make($password),
+        ])->save();
+
+        Log::info("changed password for user " . $user->id);
+
+        return response()->json([
+            'initial_password' => $password,
+            'otp_url' => $user->twoFactorQrCodeUrl(),
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function mfareset(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'id' => 'required|exists:users',
+        ]);
+
+        /** @var User|null $user */
+        $user = User::where("id", $request->user_id)->first();
+        if (is_null($user)) {
+            return response()->json(['msg' => 'Invalid payload'], 422);
+        }
+
+        $user->forceFill([
+            'onboarded' => true,
+            'active' => true,
+            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
+            'two_factor_recovery_codes' => null,
+            'password_updated_at' => Carbon::now(),
+        ]);
+        $user->save();
+
+        Log::info("changed 2fa for user " . $user->id);
+
+        return response()->json([
+            'otp_url' => $user->twoFactorQrCodeUrl(),
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function activate(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'id' => 'required|exists:users',
+        ]);
+
+        /** @var User|null $user */
+        $user = User::where("id", $request->user_id)->first();
+        if (is_null($user)) {
+            return response()->json(['msg' => 'Invalid payload'], 422);
+        }
+
+        $user->active = true;
+        $user->save();
+
+        Log::info("activated user " . $user->id);
+
+        return response()->json([], 204);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function deactivate(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'id' => 'required|exists:users',
+        ]);
+
+        /** @var User|null $user */
+        $user = User::where("id", $request->user_id)->first();
+        if (is_null($user)) {
+            return response()->json(['msg' => 'Invalid payload'], 422);
+        }
+
+        $user->active = false;
+        $user->save();
+
+        Log::info("deactivated user " . $user->id);
+
+        return response()->json([], 204);
     }
 }

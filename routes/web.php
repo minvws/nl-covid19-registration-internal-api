@@ -2,17 +2,6 @@
 
 /** @var \Laravel\Lumen\Routing\Router $router */
 
-/*
-|--------------------------------------------------------------------------
-| Application Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register all of the routes for an application.
-| It is a breeze. Simply tell Lumen the URIs it should respond to
-| and give it the Closure to call when that URI is requested.
-|
-*/
-
 $router->get('/vaccinations', 'VaccinationController@unSynchronised');
 $router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
 
@@ -24,10 +13,33 @@ $router->post('/mark/{id}', 'VaccinationController@markRead');
 $router->get('/vaccinations/count', 'VaccinationController@unSynchronisedCount');
 $router->get('/vaccinations/synchronised/count', 'VaccinationController@synchronisedCount');
 
+/**
+ * Notifications
+ */
 $router->post('/notification', 'UserNotificationController@create');
 
 /**
- * Administrator
+ * Inspection requests
+ */
+$router->post('/inspection-requests', 'InspectionRequestController@update');
+
+$router->get('/inspection-requests/random', 'InspectionRequestController@random');
+$router->post('/inspection-requests/mark/{id}', 'VaccinationController@markRead');
+
+$router->get('/inspection-requests/count', 'InspectionRequestController@unSynchronisedCount');
+$router->get('/inspection-requests/synchronised/count', 'InspectionRequestController@synchronisedCount');
+
+/**
+ * ZKVI requests
+ */
+$router->get('/zkvi/entry/{id}', 'ZkviController@retrieve');
+$router->post('/zkvi/entry/{id}', 'ZkviController@markRead');
+
+$router->get('/zkvi/count', 'ZkviController@unsynchronisedCount');
+$router->get('/zkvi/synchronised/count', 'ZkviController@synchronisedCount');
+
+/**
+ * Account requests
  */
 $router->get('/account_requests/count', 'AccountRequestController@unSynchronisedCount');
 $router->get('/account_requests/synchronised/count', 'AccountRequestController@synchronisedCount');
@@ -38,6 +50,16 @@ $router->get('/account_request/{id}', 'AccountRequestController@accountRequest')
 $router->post('/account_request/mark/{id}', 'AccountRequestController@markRead');
 
 /**
- * Administrator
+ * User
  */
-$router->post('/administrator', 'UserController@create');
+$router->post('/user', 'UserController@create');
+$router->post('/user/reset', 'UserController@reset');
+$router->post('/user/2fa-reset', 'UserController@mfareset');
+$router->post('/user/activate', 'UserController@activate');
+$router->post('/user/deactivate', 'UserController@deactivate');
+
+/**
+ * Registrants
+ */
+$router->get('/registrants', 'RegistrantController@random');
+$router->post('/registrants/{id}', 'RegistrantController@markRead');

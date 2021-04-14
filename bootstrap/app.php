@@ -95,10 +95,6 @@ $app->middleware([
     App\Http\Middleware\ClientCertMiddleware::class
 ]);
 
-// $app->routeMiddleware([
-//     'auth' => App\Http\Middleware\Authenticate::class,
-// ]);
-
 /*
 |--------------------------------------------------------------------------
 | Register Service Providers
@@ -111,8 +107,6 @@ $app->middleware([
 */
 
 $app->register(App\Providers\HorseBatteryServiceProvider::class);
-// $app->register(App\Providers\AuthServiceProvider::class);
-// $app->register(App\Providers\EventServiceProvider::class);
 
 /*
 |--------------------------------------------------------------------------

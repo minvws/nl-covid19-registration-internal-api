@@ -3,7 +3,8 @@
 namespace App\Services;
 
 /**
- * Class HorseBatteryService
+ * Class HorseBatteryService. This will generate a random password comprised of words. In the
+ * spirit of https://xkcd.com/936/
  *
  * Author jthijssen@noxlogic.nl
  */

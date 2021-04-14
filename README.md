@@ -1,5 +1,7 @@
 # Bananie
 
+![Code Coverage](https://stinkiewinkie.nl/badges/bananie_php_code_coverage.svg)
+
 Based on Lumen 8
 
 ## Requirements
