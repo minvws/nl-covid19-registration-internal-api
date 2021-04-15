@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\VaccineBatch;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Class VaccinationBatchController
+ *
+ * @package App\Http\Controllers
+ * @author jthijssen@noxlogic.nl
+ */
+class VaccineBatchController extends Controller
+{
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     */
+    public function add(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'hpk_code' => 'required|string',
+            'product_name' => 'required|string',
+            'lot_number' => 'required|string',
+            'entry_date' => 'required|date_format:Y-m-d\TH:i:sP',
+            'expiration_date' => 'required|date_format:Y-m-d\TH:i:sP',
+        ]);
+
+        VaccineBatch::create([
+            'hpk_code' => $request->get('hpk_code'),
+            'product_name' => $request->get('product_name'),
+            'lot_number' => $request->get('lot_number'),
+            'entry_date' => $request->get('entry_date'),
+            'expiration_date' => $request->get('expiration_date'),
+        ]);
+
+        Log::info("created new vaccine batch " . $request->get('hpk_code'));
+
+        return response()->json([
+            'success' => true
+        ]);
+    }
+
+    /**
+     * @return JsonResponse
+     */
+    public function list(): JsonResponse
+    {
+        return response()->json(VaccineBatch::all([
+            'hpk_code', 'product_name', 'lot_number', 'entry_date', 'expiration_date'
+        ]));
+    }
+}

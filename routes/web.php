@@ -19,6 +19,12 @@ $router->get('/vaccinations/synchronised/count', 'VaccinationController@synchron
 $router->post('/notification', 'UserNotificationController@create');
 
 /**
+ * Vaccine Batch
+ */
+$router->get('/vaccine-batch', 'VaccineBatchController@list');
+$router->post('/vaccine-batch', 'VaccineBatchController@add');
+
+/**
  * Inspection requests
  */
 $router->post('/inspection-requests', 'InspectionRequestController@update');
