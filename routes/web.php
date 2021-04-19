@@ -1,71 +1,100 @@
 <?php
 
-/** @var \Laravel\Lumen\Routing\Router $router */
+    /** @var \Laravel\Lumen\Routing\Router $router */
 
-$router->get('/vaccinations', 'VaccinationController@unSynchronised');
-$router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
+    /**
+     * Vaccinations
+     */
 
-$router->get('/random/vaccination', 'VaccinationController@random');
+    $router->get('/vaccinations/unsynchronised', 'VaccinationController@unSynchronised');
+    $router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
+    $router->get('/vaccinations/random', 'VaccinationController@random');
+    $router->get('/vaccinations/entry/{id}', 'VaccinationController@vaccination');
+    $router->post('/vaccinations/entry/{id}/mark', 'VaccinationController@markRead');
+    $router->get('/vaccinations/count/unsynchronised', 'VaccinationController@unSynchronisedCount');
+    $router->get('/vaccinations/count/synchronised', 'VaccinationController@synchronisedCount');
 
-$router->get('/vaccination/{id}', 'VaccinationController@vaccination');
-$router->post('/mark/{id}', 'VaccinationController@markRead');
+    $router->get('/vaccinations', 'VaccinationController@unSynchronised');  // Legacy
+    $router->get('/random/vaccination', 'VaccinationController@random');  // Legacy
+    $router->get('/vaccination/{id}', 'VaccinationController@vaccination'); // Legacy
+    $router->post('/mark/{id}', 'VaccinationController@markRead');  // Legacy
+    $router->get('/vaccinations/count', 'VaccinationController@unSynchronisedCount');  // Legacy
+    $router->get('/vaccinations/synchronised/count', 'VaccinationController@synchronisedCount'); // Legacy
 
-$router->get('/vaccinations/count', 'VaccinationController@unSynchronisedCount');
-$router->get('/vaccinations/synchronised/count', 'VaccinationController@synchronisedCount');
 
-/**
- * Notifications
- */
-$router->post('/notification', 'UserNotificationController@create');
+    /**
+     * Notifications
+     */
+    $router->post('/notifications', 'UserNotificationController@create');
+    $router->post('/notification', 'UserNotificationController@create');    // Legacy
 
-/**
- * Vaccine Batch
- */
-$router->get('/vaccine-batch', 'VaccineBatchController@list');
-$router->post('/vaccine-batch', 'VaccineBatchController@add');
 
-/**
- * Inspection requests
- */
-$router->post('/inspection-requests', 'InspectionRequestController@update');
+    /**
+     * Vaccine Batch
+     */
+    $router->get('/vaccine-batches', 'VaccineBatchController@list');
+    $router->post('/vaccine-batches', 'VaccineBatchController@add');
 
-$router->get('/inspection-requests/random', 'InspectionRequestController@random');
-$router->post('/inspection-requests/mark/{id}', 'VaccinationController@markRead');
+    $router->get('/vaccine-batch', 'VaccineBatchController@list');      // Legacy
+    $router->post('/vaccine-batch', 'VaccineBatchController@add');      // Legacy
 
-$router->get('/inspection-requests/count', 'InspectionRequestController@unSynchronisedCount');
-$router->get('/inspection-requests/synchronised/count', 'InspectionRequestController@synchronisedCount');
 
-/**
- * ZKVI requests
- */
-$router->get('/zkvi/entry/{id}', 'ZkviController@retrieve');
-$router->post('/zkvi/entry/{id}', 'ZkviController@markRead');
+    /**
+     * Inspection requests
+     */
+    $router->get('/inspection-requests/random', 'InspectionRequestController@random');
+    $router->post('/inspection-requests', 'InspectionRequestController@update');
+    $router->post('/inspection-requests/entry/{id}/mark', 'VaccinationController@markRead');
+    $router->get('/inspection-requests/count/unsynchronised', 'InspectionRequestController@unSynchronisedCount');
+    $router->get('/inspection-requests/count/synchronised', 'InspectionRequestController@synchronisedCount');
 
-$router->get('/zkvi/count', 'ZkviController@unsynchronisedCount');
-$router->get('/zkvi/synchronised/count', 'ZkviController@synchronisedCount');
+    $router->post('/inspection-requests/mark/{id}', 'VaccinationController@markRead'); // Legacy
+    $router->get('/inspection-requests/count', 'InspectionRequestController@unSynchronisedCount'); // Legacy
+    $router->get('/inspection-requests/synchronised/count', 'InspectionRequestController@synchronisedCount'); // Legacy
 
-/**
- * Account requests
- */
-$router->get('/account_requests/count', 'AccountRequestController@unSynchronisedCount');
-$router->get('/account_requests/synchronised/count', 'AccountRequestController@synchronisedCount');
+    /**
+     * ZKVI requests
+     */
+    $router->get('/dossiers/entry/{id}', 'ZkviController@retrieve');
+    $router->post('/dossiers/entry/{id}/mark', 'ZkviController@markRead');
+    $router->get('/dossiers/count/unsynchronised', 'ZkviController@unsynchronisedCount');
+    $router->get('/dossiers/count/synchronised', 'ZkviController@synchronisedCount');
 
-$router->get('/random/account_request', 'AccountRequestController@random');
+    $router->get('/dossiers/count', 'ZkviController@unsynchronisedCount'); // Legacy
+    $router->get('/dossiers/synchronised/count', 'ZkviController@synchronisedCount'); // Legacy
 
-$router->get('/account_request/{id}', 'AccountRequestController@accountRequest');
-$router->post('/account_request/mark/{id}', 'AccountRequestController@markRead');
 
-/**
- * User
- */
-$router->post('/user', 'UserController@create');
-$router->post('/user/reset', 'UserController@reset');
-$router->post('/user/2fa-reset', 'UserController@mfareset');
-$router->post('/user/activate', 'UserController@activate');
-$router->post('/user/deactivate', 'UserController@deactivate');
+    /**
+     * Account requests
+     */
+    $router->get('/account_requests/random', 'AccountRequestController@random');
+    $router->get('/account_request/entry/{id}', 'AccountRequestController@accountRequest');
+    $router->post('/account_request/entry/{id}/mark', 'AccountRequestController@markRead');
+    $router->get('/account_requests/count/unsynchronised', 'AccountRequestController@unSynchronisedCount');
+    $router->get('/account_requests/count/synchronised', 'AccountRequestController@synchronisedCount');
 
-/**
- * Registrants
- */
-$router->get('/registrants', 'RegistrantController@random');
-$router->post('/registrants/{id}', 'RegistrantController@markRead');
+    $router->get('/account_requests/count', 'AccountRequestController@unSynchronisedCount'); // Legacy
+    $router->get('/account_requests/synchronised/count', 'AccountRequestController@synchronisedCount'); // Legacy
+    $router->get('/random/account_request', 'AccountRequestController@random'); // Legacy
+    $router->get('/account_request/{id}', 'AccountRequestController@accountRequest'); // Legacy
+    $router->post('/account_request/mark/{id}', 'AccountRequestController@markRead'); // Legacy
+
+
+    /**
+     * User
+     */
+    $router->post('/user', 'UserController@create');
+    $router->post('/user/reset', 'UserController@reset');
+    $router->post('/user/2fa-reset', 'UserController@mfareset');
+    $router->post('/user/activate', 'UserController@activate');
+    $router->post('/user/deactivate', 'UserController@deactivate');
+
+
+    /**
+     * Registrants
+     */
+    $router->get('/registrants/random', 'RegistrantController@random');
+    $router->post('/registrants/entry/{id}/mark', 'RegistrantController@markRead');
+
+    $router->post('/registrants', 'RegistrantController@random'); // Legacy
+    $router->post('/registrants/{id}', 'RegistrantController@markRead'); // Legacy
