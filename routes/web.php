@@ -38,7 +38,6 @@
     $router->get('/vaccine-batch', 'VaccineBatchController@list');      // Legacy
     $router->post('/vaccine-batch', 'VaccineBatchController@add');      // Legacy
 
-
     /**
      * Inspection requests
      */
@@ -88,6 +87,12 @@
     $router->post('/user/2fa-reset', 'UserController@mfareset');
     $router->post('/user/activate', 'UserController@activate');
     $router->post('/user/deactivate', 'UserController@deactivate');
+
+
+    /**
+     * Organisation
+     */
+    $router->post('/organisation', 'OrganisationController@create');
 
 
     /**

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use App\Providers\TwoFactorAuthenticationProvider;
@@ -56,6 +57,7 @@ class User extends Model
         'email',
         'password',
         'is_admin',
+        'organisation_id',
     ];
 
     /**
@@ -115,5 +117,13 @@ class User extends Model
     public function getEmailAttribute(string $value): string
     {
         return strtolower($value);
+    }
+
+    /**
+     * @return BelongsTo
+     */
+    public function organisation(): BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
     }
 }

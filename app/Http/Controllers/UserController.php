@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Organisation;
 use App\Models\User;
 use App\Providers\TwoFactorAuthenticationProvider;
 use App\Services\HorseBatteryService;
@@ -52,7 +53,16 @@ class UserController extends Controller
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'is_admin' => 'required',
+            'organisation' => 'string',
         ]);
+
+        // Fetch organisation if an uuid is given
+        $orgId = null;
+        if (!empty($request->get('organisation'))) {
+            // Check if agb code exists
+            $org = Organisation::whereId($request->get('organisation'))->firstOrFail();
+            $orgId = $org->id;
+        }
 
         $password = $this->horseBatteryService->generate();
 
@@ -62,6 +72,7 @@ class UserController extends Controller
             "name" => $request->get('name'),
             "password" => Hash::make($password),
             "is_admin" => $request->is_admin,
+            "organisation_id" => $orgId,
         ]);
 
         $user->forceFill([
