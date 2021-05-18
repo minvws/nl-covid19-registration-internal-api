@@ -38,6 +38,5 @@ class Organisation extends Model
      */
     protected $encrypted = [
         'label',
-        'agb_code',
     ];
 }

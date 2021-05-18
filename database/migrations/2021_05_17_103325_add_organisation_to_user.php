@@ -20,7 +20,7 @@ class AddOrganisationToUser extends Migration
         Schema::create('organisations', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->text('label');
-            $table->text('agb_code');
+            $table->string('agb_code');
             $table->timestamps();
         });
 
