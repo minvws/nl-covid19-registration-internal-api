@@ -53,6 +53,7 @@ class UserController extends Controller
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'is_admin' => 'required',
+            'is_auditor' => 'bool',
             'organisation' => 'string',
         ]);
 
@@ -72,6 +73,7 @@ class UserController extends Controller
             "name" => $request->get('name'),
             "password" => Hash::make($password),
             "is_admin" => $request->is_admin,
+            "is_auditor" => $request->is_auditor ?? false,
             "organisation_id" => $orgId,
         ]);
 

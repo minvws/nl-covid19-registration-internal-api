@@ -42,4 +42,29 @@ class OrganisationController extends Controller
 
         return response()->json([]);
     }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function update(Request $request, string $id): JsonResponse
+    {
+        $this->validate($request, [
+            'label' => 'required|string',
+            'agb_code' => 'required|string',
+        ]);
+
+        /** @var Organisation $organisation */
+        $organisation = Organisation::findOrFail($id);
+
+        $organisation->label = $request->get('label');
+        $organisation->agb_code = $request->get('agb_code');
+        $organisation->save();
+
+        Log::info("updated organisation " . $organisation->id);
+
+        return response()->json([]);
+    }
 }

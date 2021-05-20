@@ -93,6 +93,7 @@
      * Organisation
      */
     $router->post('/organisation', 'OrganisationController@create');
+    $router->post('/organisation/entry/{id}', 'OrganisationController@update');
 
 
     /**

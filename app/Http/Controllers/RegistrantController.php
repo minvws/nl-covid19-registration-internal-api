@@ -29,6 +29,7 @@ class RegistrantController extends Controller
             'id' => $registrant->id,
             'email' => $registrant->email,
             'is_admin' => $registrant->is_admin,
+            'is_auditor' => $registrant->is_auditor,
             'created_by' => $registrant->created_by,
             'active' => $registrant->active,
         ]);

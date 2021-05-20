@@ -66,6 +66,35 @@ class UserTest extends TestCase
         $this->assertEquals('annejan@noprotocol.nl', $user->email);
         $this->assertEquals('Anne Jan Brouwer', $user->name);
         $this->assertTrue($user->is_admin);
+        $this->assertFalse($user->is_auditor);
+        $this->assertTrue($user->onboarded);
+    }
+
+    /**
+     * Assert auditor user can be registered.
+     */
+    public function testRegisterAuditorUser(): void
+    {
+        $this->assertEquals(0, User::count());
+        $this->withoutMiddleware()
+            ->post('/user', [
+                'email' => 'annejan@noprotocol.nl',
+                'name' => 'Anne Jan Brouwer',
+                'is_auditor' => true,
+                'is_admin' => false,
+            ]);
+        $this->response->assertStatus(200);
+        $data = json_decode($this->response->getContent());
+        $this->assertObjectHasAttribute('initial_password', $data);
+        $this->assertObjectHasAttribute('otp_url', $data);
+
+        $this->assertCount(1, User::all());
+        /** @var User $user */
+        $user = User::first();
+        $this->assertEquals('annejan@noprotocol.nl', $user->email);
+        $this->assertEquals('Anne Jan Brouwer', $user->name);
+        $this->assertFalse($user->is_admin);
+        $this->assertTrue($user->is_auditor);
         $this->assertTrue($user->onboarded);
     }
 
