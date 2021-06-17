@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use App\Models\Traits\HasUuid;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * App\Models\Dossier
  *
- * @property int $id
+ * @property string $id
  * @property string $dossier_id
  * @property string $registration
  * @property string $keyid_server
@@ -32,6 +33,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Dossier extends Model
 {
     use HasFactory;
+    use HasUuid;
 
     /**
      * @var string

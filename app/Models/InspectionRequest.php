@@ -7,6 +7,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Traits\HasUuid;
 
 /**
  * App\Models\InspectionRequest
@@ -23,11 +24,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $request
  * @property string $response
  * @property bool $synchronised
+ * @property bool $failed
  * @property Carbon|null $synchronised_at
  */
 final class InspectionRequest extends Model
 {
     use HasFactory;
+    use HasUuid;
+
+    protected $primaryKey = 'id';
 
     protected $casts = [
         'created_at' => 'datetime',

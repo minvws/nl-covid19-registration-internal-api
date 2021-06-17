@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AuditTrailRequest;
+use App\Models\InspectionRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Class InspectionRequestController
+ *
+ * @package App\Http\Controllers
+ */
+class AuditTrailRequestController extends Controller
+{
+    /**
+     * updates a given request a with new response
+     *
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     */
+    public function update(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'id' => 'required|string',
+            'payload' => 'required',
+        ]);
+
+        $inspectionRequest = AuditTrailRequest::whereId($request->get('id'))
+        ->firstOrFail();
+
+        // Save response into the existing inspection request
+        $inspectionRequest->response = $request->get('payload');
+        $inspectionRequest->failed = $request->get('is_failed');
+        $inspectionRequest->save();
+
+        return response()->json([
+            'success' => true
+        ]);
+    }
+
+    /**
+     * Return a random unsynchronized request
+     *
+     * @return JsonResponse
+     */
+    public function random(): JsonResponse
+    {
+        $auditTrailRequest = AuditTrailRequest::whereResponse(null)
+            ->where("failed", false)
+            ->inRandomOrder()
+            ->firstOrFail();
+
+        return response()->json($auditTrailRequest);
+    }
+
+    /**
+     * returns the number of unsynchronized requests
+     *
+     * @return JsonResponse
+     */
+    public function unSynchronisedCount(): JsonResponse
+    {
+        return response()->json(InspectionRequest::whereResponse(null)->count());
+    }
+
+    /**
+     * returns the number of synchronized requests
+     *
+     * @return JsonResponse
+     */
+    public function synchronisedCount(): JsonResponse
+    {
+        return response()->json(InspectionRequest::whereResponse(null)->count());
+    }
+}

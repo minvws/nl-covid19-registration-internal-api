@@ -40,7 +40,9 @@ class OrganisationController extends Controller
 
         Log::info("created new organisation " . $organisation->id);
 
-        return response()->json([]);
+        return response()->json([
+            'success' => true
+        ]);
     }
 
     /**
@@ -65,6 +67,8 @@ class OrganisationController extends Controller
 
         Log::info("updated organisation " . $organisation->id);
 
-        return response()->json([]);
+        return response()->json([
+            'success' => true
+        ]);
     }
 }

@@ -28,41 +28,16 @@ class InspectionRequestController extends Controller
     {
         $this->validate($request, [
             'id' => 'required|string',
-            'response' => 'required|string',
+            'payload' => 'required',
         ]);
 
         $inspectionRequest = InspectionRequest::whereId($request->get('id'))
-            ->where('synchronized', true)
-            ->firstOrFail()
-        ;
+            ->firstOrFail();
 
         // Save response into the existing inspection request
-        $inspectionRequest->response = $request->get('response');
+        $inspectionRequest->response = $request->get('payload');
+        $inspectionRequest->failed = $request->get('is_failed');
         $inspectionRequest->save();
-
-        return response()->json([
-            'success' => true
-        ]);
-    }
-
-    /**
-     * Mark the given inspection request as being read (synchronize)
-     *
-     * @param string $id
-     * @return JsonResponse
-     */
-    public function markRead(string $id): JsonResponse
-    {
-        /** @var InspectionRequest $inspectionRequest */
-        $inspectionRequest = InspectionRequest::whereId($id)->firstOrFail();
-        if ($inspectionRequest->synchronised) {
-            abort(409);
-        }
-        $inspectionRequest->synchronised_at = Carbon::now();
-        $inspectionRequest->synchronised = true;
-        $inspectionRequest->save();
-
-        Log::info("marking inspection request as read " . $inspectionRequest->id);
 
         return response()->json([
             'success' => true
@@ -76,9 +51,12 @@ class InspectionRequestController extends Controller
      */
     public function random(): JsonResponse
     {
-        $inspectionRequest = InspectionRequest::whereSynchronised(false)
+        $inspectionRequest = InspectionRequest::whereResponse(null)
+            ->where("failed", false)
             ->inRandomOrder()
             ->firstOrFail();
+        // Add the public key that will be used to encrypt the information coming back from harrie-5
+        $inspectionRequest["public_key"] = config("crypto.inspections_public_key");
         return response()->json($inspectionRequest);
     }
 
@@ -89,7 +67,7 @@ class InspectionRequestController extends Controller
      */
     public function unSynchronisedCount(): JsonResponse
     {
-        return response()->json(InspectionRequest::whereSynchronised(false)->count());
+        return response()->json(InspectionRequest::whereResponse(null)->count());
     }
 
     /**
@@ -99,6 +77,6 @@ class InspectionRequestController extends Controller
      */
     public function synchronisedCount(): JsonResponse
     {
-        return response()->json(InspectionRequest::whereSynchronised(true)->count());
+        return response()->json(InspectionRequest::whereResponseNot(null)->count());
     }
 }
