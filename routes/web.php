@@ -94,6 +94,8 @@
     $router->post('/user/2fa-reset', 'UserController@mfareset');
     $router->post('/user/activate', 'UserController@activate');
     $router->post('/user/deactivate', 'UserController@deactivate');
+    $router->get('/user/account_jobs', 'UserController@getRandomAccountJob');
+    $router->post('/user/account_jobs', 'UserController@resolveAccountJob');
 
 
     /**

@@ -18,6 +18,7 @@ class VaccinationUuid extends Migration
             die('Migrations are for testing only!');
         }
         DB::statement('CREATE EXTENSION IF NOT EXISTS "uuid-ossp";');
+        DB::statement('CREATE EXTENSION IF NOT EXISTS "pgcrypto";');
 
         # Remove old pk
         DB::statement('ALTER TABLE vaccinations DROP CONSTRAINT vaccinations_pkey;');

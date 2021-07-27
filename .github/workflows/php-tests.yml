@@ -1,0 +1,94 @@
+name: PHP Tests
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  composer-install:
+    runs-on: ubuntu-20.04
+
+    strategy:
+      max-parallel: 3
+      matrix:
+        php-versions: [ '7.4', '8.0' ]
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/cache@v2
+        with:
+          path: vendor/
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Install PHP
+        uses: shivammathur/setup-php@master
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: zip
+      - name: Install Dependencies
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.REPO_READ_ONLY_TOKEN }}"}}'
+        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+
+  phpunit-tests:
+    needs:
+      - composer-install
+    runs-on: ubuntu-20.04
+
+    strategy:
+      max-parallel: 3
+      matrix:
+        php-versions: [ '7.4', '8.0' ]
+
+    services:
+      postgres:
+        image: postgres:12.5
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci_db_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v2
+    - uses: shivammathur/setup-php@master
+      with:
+        php-version: ${{ matrix.php-versions }}
+        extensions: xdebug, pgsql
+    - uses: actions/cache@v2
+      with:
+        path: vendor/
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: ${{ runner.os }}-composer-
+    - name: Copy .env
+      run: cp -n .env.example .env
+    - name: Directory Permissions
+      run: chmod -R 777 storage
+    - name: Execute tests (Unit and Feature)
+      env:
+        DB_CONNECTION: pgsql
+        DB_HOST: 127.0.0.1
+        DB_PORT: 5432
+        DB_DATABASE: ci_db_test
+        DB_USERNAME: postgres
+        DB_PASSWORD: postgres
+        DB_SSLMODE: prefer
+        LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
+        APP_KEY: base64:l/EfeUNfmWszHz1k7ACnD2gAxF3Ppyt0h12sA3cD80g=
+      run: vendor/bin/phpunit --coverage-clover bananie_php_clover.xml
+
+    - name: Generate badge svg
+      run: vendor/bin/php-coverage-badger bananie_php_clover.xml bananie_php_code_coverage.svg
+    - name: Copy code coverage to reporting server
+      # This uploads _two_ files because it looks like this software doesn't understand one and is not tested for it.
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.reporting_ssh_host }}
+        username: ${{ secrets.reporting_ssh_user }}
+        key: ${{ secrets.reporting_ssh_key }}
+        port: "22"
+        source: "bananie_php_code_coverage.svg,README.md"
+        target: "~/html/badges/"

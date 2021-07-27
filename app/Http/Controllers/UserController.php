@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
+use App\Models\AccountJob;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Providers\TwoFactorAuthenticationProvider;
 use App\Services\HorseBatteryService;
-use Carbon\Carbon;
-use Exception;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -99,12 +100,12 @@ class UserController extends Controller
      */
     public function reset(Request $request): JsonResponse
     {
-         $this->validate($request, [
-             'id' => 'required|exists:users',
-         ]);
+        $this->validate($request, [
+            'user_email' => 'required|exists:users,email',
+        ]);
 
         /** @var User|null $user */
-        $user = User::where("id", $request->user_id)->first();
+        $user = User::where("email", $request->user_email)->first();
         if (is_null($user)) {
             return response()->json(['msg' => 'Invalid payload'], 422);
         }
@@ -134,7 +135,7 @@ class UserController extends Controller
     public function mfareset(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'id' => 'required|exists:users',
+            'user_id' => 'required|exists:users,id',
         ]);
 
         /** @var User|null $user */
@@ -209,5 +210,47 @@ class UserController extends Controller
         Log::info("deactivated user " . $user->id);
 
         return response()->json([], 204);
+    }
+
+    /**
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function getRandomAccountJob(): JsonResponse
+    {
+        $accountJob = AccountJob::where("resolved_at", null)
+            ->where("failed", false)
+            ->inRandomOrder()
+            ->firstOrFail();
+
+        return response()->json([
+            "id" => $accountJob->id,
+            "created_at" => $accountJob->created_at,
+            "email" => $accountJob->email,
+            "user_table" => $accountJob->user_table,
+            "job_type" => $accountJob->job_type,
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     * @throws ValidationException
+     * @throws Exception
+     */
+    public function resolveAccountJob(Request $request): JsonResponse
+    {
+        $this->validate($request, [
+            'id' => 'required|exists:account_jobs'
+        ]);
+
+        $accountJob = AccountJob::whereId($request->get('id'))
+            ->firstOrFail();
+
+        $accountJob->resolved_at = Carbon::now();
+        $accountJob->save();
+
+        return response()->json($accountJob);
     }
 }
