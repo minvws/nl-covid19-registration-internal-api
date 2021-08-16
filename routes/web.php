@@ -111,5 +111,5 @@
     $router->get('/registrants/random', 'RegistrantController@random');
     $router->post('/registrants/entry/{id}/mark', 'RegistrantController@markRead');
 
-    $router->post('/registrants', 'RegistrantController@random'); // Legacy
+    $router->get('/registrants', 'RegistrantController@random'); // Legacy
     $router->post('/registrants/{id}', 'RegistrantController@markRead'); // Legacy

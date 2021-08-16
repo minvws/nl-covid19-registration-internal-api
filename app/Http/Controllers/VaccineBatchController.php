@@ -27,9 +27,16 @@ class VaccineBatchController extends Controller
             'hpk_code' => 'required|string',
             'product_name' => 'required|string',
             'lot_number' => 'required|string',
-            'entry_date' => 'required|date_format:Y-m-d\TH:i:sP',
-            'expiration_date' => 'required|date_format:Y-m-d\TH:i:sP',
+            'entry_date' => 'required',
+            'expiration_date' => 'required',
         ]);
+
+        $existing = VaccineBatch::where('lot_number', $request->get('lot_number'))->first();
+        if ($existing) {
+            return response()->json([
+                'success' => true
+            ]);
+        }
 
         VaccineBatch::create([
             'hpk_code' => $request->get('hpk_code'),

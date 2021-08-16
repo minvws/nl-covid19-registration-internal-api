@@ -169,11 +169,11 @@ class UserController extends Controller
     public function activate(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'id' => 'required|exists:users',
+            'user_email' => 'required|exists:users,email',
         ]);
 
         /** @var User|null $user */
-        $user = User::where("id", $request->user_id)->first();
+        $user = User::where("email", $request->user_email)->first();
         if (is_null($user)) {
             return response()->json(['msg' => 'Invalid payload'], 422);
         }
@@ -195,11 +195,11 @@ class UserController extends Controller
     public function deactivate(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'id' => 'required|exists:users',
+            'user_email' => 'required|exists:users,email',
         ]);
 
         /** @var User|null $user */
-        $user = User::where("id", $request->user_id)->first();
+        $user = User::where("email", $request->user_email)->first();
         if (is_null($user)) {
             return response()->json(['msg' => 'Invalid payload'], 422);
         }
