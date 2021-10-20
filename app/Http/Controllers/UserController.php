@@ -242,13 +242,15 @@ class UserController extends Controller
     public function resolveAccountJob(Request $request): JsonResponse
     {
         $this->validate($request, [
-            'id' => 'required|exists:account_jobs'
+            'id' => 'required|exists:account_jobs',
+            'failed' => 'required|boolean'
         ]);
 
         $accountJob = AccountJob::whereId($request->get('id'))
             ->firstOrFail();
 
         $accountJob->resolved_at = Carbon::now();
+        $accountJob->failed = $request->failed;
         $accountJob->save();
 
         return response()->json($accountJob);

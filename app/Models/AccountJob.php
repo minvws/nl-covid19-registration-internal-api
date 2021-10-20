@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $email
  * @property string $user_table
  * @property string $job_type
+ * @property bool $failed
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property Carbon|null $resolved_at
