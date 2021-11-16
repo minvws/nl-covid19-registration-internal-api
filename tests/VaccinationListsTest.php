@@ -24,7 +24,7 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsListingEmpty()
     {
-        $this->withoutMiddleware()->get('/vaccinations');
+        $this->withoutMiddleware()->get('/vaccinations/unsynchronised');
         $this->response->assertStatus(200);
         $this->assertEquals(
             "[]",
@@ -40,7 +40,7 @@ class VaccinationListsTest extends TestCase
     public function testVaccinationsListing()
     {
         Vaccination::factory()->create();
-        $this->withoutMiddleware()->get('/vaccinations');
+        $this->withoutMiddleware()->get('/vaccinations/unsynchronised');
         /** @var Vaccination $vacination */
         $vaccination = Vaccination::first();
         $this->assertEquals(
@@ -60,7 +60,7 @@ class VaccinationListsTest extends TestCase
             'synchronised_at' => Carbon::now(),
             'synchronised' => true,
         ]);
-        $this->withoutMiddleware()->get('/vaccinations');
+        $this->withoutMiddleware()->get('/vaccinations/unsynchronised');
         $this->assertEquals(
             "[]",
             $this->response->getContent()
@@ -124,12 +124,12 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsCount()
     {
-        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/unsynchronised');
         $this->assertEquals(0, $this->response->getContent());
         Vaccination::factory()->create();
-        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/unsynchronised');
         $this->assertEquals(1, $this->response->getContent());
-        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/synchronised');
         $this->assertEquals(0, $this->response->getContent());
     }
 
@@ -140,15 +140,15 @@ class VaccinationListsTest extends TestCase
      */
     public function testVaccinationsSynchronisedCount()
     {
-        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/synchronised');
         $this->assertEquals(0, $this->response->getContent());
         Vaccination::factory()->create([
             'synchronised_at' => Carbon::now(),
             'synchronised' => true,
         ]);
-        $this->withoutMiddleware()->get('/vaccinations/synchronised/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/synchronised');
         $this->assertEquals(1, $this->response->getContent());
-        $this->withoutMiddleware()->get('/vaccinations/count');
+        $this->withoutMiddleware()->get('/vaccinations/count/unsynchronised');
         $this->assertEquals(0, $this->response->getContent());
     }
 }

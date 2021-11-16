@@ -42,7 +42,7 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notification', [
+        $this->withoutMiddleware()->post('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
@@ -73,7 +73,7 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notification', [
+        $this->withoutMiddleware()->post('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
@@ -121,7 +121,7 @@ class UserNotificationTest extends TestCase
      */
     public function testPostNotificationNoContent(): void
     {
-        $this->withoutMiddleware()->post('/notification');
+        $this->withoutMiddleware()->post('/notifications');
         $this->response->assertStatus(422);
         $this->assertEquals(
             '{"datetime":["Datetime is verplicht."],"registrant":["Registrant is verplicht."],' .
@@ -137,7 +137,7 @@ class UserNotificationTest extends TestCase
     {
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
-        $this->withoutMiddleware()->post('/notification', [
+        $this->withoutMiddleware()->post('/notifications', [
             'datetime' => $anHourAgo->toISOString(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
@@ -157,7 +157,7 @@ class UserNotificationTest extends TestCase
         $faker = Factory::create();
         User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
-        $this->withoutMiddleware()->post('/notification', [
+        $this->withoutMiddleware()->post('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $faker->unique()->email,
             'message' => 'This is a test message!',
@@ -179,7 +179,7 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notification', [
+        $this->withoutMiddleware()->post('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',

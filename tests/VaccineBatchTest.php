@@ -26,7 +26,7 @@ class VaccineBatchTest extends TestCase
      */
     public function testBatchListingEmpty()
     {
-        $this->withoutMiddleware()->get('/vaccine-batch');
+        $this->withoutMiddleware()->get('/vaccine-batches');
         $this->response->assertStatus(200);
         $this->assertEquals(
             "[]",
@@ -42,7 +42,7 @@ class VaccineBatchTest extends TestCase
     public function testVaccinationsListing()
     {
         VaccineBatch::factory()->create();
-        $this->withoutMiddleware()->get('/vaccine-batch');
+        $this->withoutMiddleware()->get('/vaccine-batches');
         /** @var VaccineBatch $vacination */
         $batch = VaccineBatch::first();
 
@@ -63,12 +63,12 @@ class VaccineBatchTest extends TestCase
         /** @var VaccineBatch $vacination */
         $batch = VaccineBatch::factory()->create();
 
-        $this->withoutMiddleware()->post('/vaccine-batch', [
+        $this->withoutMiddleware()->post('/vaccine-batches', [
             'hpk_code' => $batch->hpk_code,
         ]);
         $this->response->assertStatus(422);
 
-        $this->withoutMiddleware()->post('/vaccine-batch', [
+        $this->withoutMiddleware()->post('/vaccine-batches', [
             'hpk_code' => $batch->hpk_code,
             'lot_number' => (string)$batch->lot_number,
             'product_name' => $batch->product_name,

@@ -24,12 +24,12 @@ class AccountRequestListsTest extends TestCase
      */
     public function testAccountRequestsCount()
     {
-        $this->withoutMiddleware()->get('/account_requests/count');
+        $this->withoutMiddleware()->get('/account_requests/count/unsynchronised');
         $this->assertEquals(0, $this->response->getContent());
         AccountRequest::factory()->create();
-        $this->withoutMiddleware()->get('/account_requests/count');
+        $this->withoutMiddleware()->get('/account_requests/count/unsynchronised');
         $this->assertEquals(1, $this->response->getContent());
-        $this->withoutMiddleware()->get('/account_requests/synchronised/count');
+        $this->withoutMiddleware()->get('/account_requests/count/synchronised');
         $this->assertEquals(0, $this->response->getContent());
     }
 
@@ -40,15 +40,15 @@ class AccountRequestListsTest extends TestCase
      */
     public function testAccountRequestsSynchronisedCount()
     {
-        $this->withoutMiddleware()->get('/account_requests/synchronised/count');
+        $this->withoutMiddleware()->get('/account_requests/count/synchronised');
         $this->assertEquals(0, $this->response->getContent());
         AccountRequest::factory()->create([
             'synchronised_at' => Carbon::now(),
             'synchronised' => true,
         ]);
-        $this->withoutMiddleware()->get('/account_requests/synchronised/count');
+        $this->withoutMiddleware()->get('/account_requests/count/synchronised');
         $this->assertEquals(1, $this->response->getContent());
-        $this->withoutMiddleware()->get('/account_requests/count');
+        $this->withoutMiddleware()->get('/account_requests/count/unsynchronised');
         $this->assertEquals(0, $this->response->getContent());
     }
 }
