@@ -48,6 +48,7 @@
     $router->post('/dossiers/entry/{id}/mark', 'ZkviController@markRead');
     $router->get('/dossiers/count/unsynchronised', 'ZkviController@unsynchronisedCount');
     $router->get('/dossiers/count/synchronised', 'ZkviController@synchronisedCount');
+    $router->get('/dossiers/list/unsynchronised', 'ZkviController@unSynchronisedList');
 
     /**
      * Account requests

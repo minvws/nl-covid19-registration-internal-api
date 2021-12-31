@@ -66,4 +66,14 @@ class ZkviController extends Controller
     {
         return response()->json(Dossier::whereSynchronised(true)->count());
     }
+
+    /**
+     * returns a list of unsynchronized dossiers
+     *
+     * @return JsonResponse
+     */
+    public function unSynchronisedList(): JsonResponse
+    {
+        return response()->json(Dossier::whereSynchronised(false)->pluck('dossier_id'));
+    }
 }
