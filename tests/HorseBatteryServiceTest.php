@@ -9,7 +9,6 @@ use App\Services\HorseBatteryService;
  */
 class HorseBatteryServiceTest extends TestCase
 {
-
     /**
      * Assert the UserNotification is targeted at a User.
      */

@@ -15,12 +15,12 @@ use Illuminate\Support\Facades\Log;
  */
 class RegistrantController extends Controller
 {
-
     /**
      * @return JsonResponse
      */
     public function random(): JsonResponse
     {
+        /** @var User $registrant */
         $registrant = User::whereSynchronised(false)
             ->inRandomOrder()
             ->firstOrFail();

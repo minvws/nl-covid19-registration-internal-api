@@ -1,0 +1,18 @@
+# For more information: https://laravel.com/docs/sail
+version: '3'
+services:
+    test_db:
+        image: 'postgres:13'
+        environment:
+            POSTGRES_PASSWORD: test
+            POSTGRES_USER: test
+            POSTGRES_DB: test_db
+        ports:
+          - '${FORWARD_DB_PORT:-5433}:5432'
+        tmpfs:
+            - /var/lib/postgresql/data
+        networks:
+            - sail
+networks:
+    sail:
+        driver: bridge

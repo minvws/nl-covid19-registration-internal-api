@@ -76,4 +76,9 @@ class ZkviController extends Controller
     {
         return response()->json(Dossier::whereSynchronised(false)->pluck('dossier_id'));
     }
+
+    public function listByBsn(string $bsn): JsonResponse
+    {
+        return response()->json(Dossier::whereBsnExternal($bsn)->pluck('dossier_id'));
+    }
 }

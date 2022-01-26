@@ -49,6 +49,7 @@
     $router->get('/dossiers/count/unsynchronised', 'ZkviController@unsynchronisedCount');
     $router->get('/dossiers/count/synchronised', 'ZkviController@synchronisedCount');
     $router->get('/dossiers/list/unsynchronised', 'ZkviController@unSynchronisedList');
+    $router->get('/dossiers/bsn/{bsn}', 'ZkviController@listByBsn');
 
     /**
      * Account requests

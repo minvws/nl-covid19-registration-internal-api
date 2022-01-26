@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Log;
 
 class SendNotificationCommand extends Command
 {
-
     /**
      * The console command name.
      *

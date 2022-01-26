@@ -31,6 +31,7 @@ Example apache configuration.
 ## Testing
 
 Please create a separate `.env.testing` for testing.
+If you want to use the provided test db, [click here](#test-db).
 
 Run all the tests:
 
@@ -64,6 +65,23 @@ vendor/bin/phpunit --coverage-html docs/coverage
 
 This will create the code coverage docs in `docs/coverage/index.html`
 
+## Test DB
+
+You can use the provided test database by using:
+```
+docker-compose up
+```
+
+The connection information is:
+```
+DB_CONNECTION=pgsql
+DB_HOST=localhost
+DB_PORT=5433
+DB_DATABASE=test_db
+DB_USERNAME=test
+DB_PASSWORD=test
+```
+
 ## External sources
 
 Word list:
@@ -74,6 +92,6 @@ Word list:
 
 Sending a notification to harry-3 can be done through artisan:
 
-     php artisan notification:send user@example.org "test message"
+     php artisan notification:send user@example.org '{"message": "test message"}'
      
 This will let the user logged in on harry-3 see the notification.

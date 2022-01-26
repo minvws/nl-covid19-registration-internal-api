@@ -13,6 +13,9 @@ class CreateVaccineBatchesTable extends Migration
      */
     public function up()
     {
+        if (env('APP_ENV') !== 'testing') {
+            die('Migrations are for testing only!');
+        }
         Schema::create('vaccine_batches', function (Blueprint $table) {
             $table->id();
             $table->string("hpk_code");

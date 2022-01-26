@@ -219,6 +219,7 @@ class UserController extends Controller
      */
     public function getRandomAccountJob(): JsonResponse
     {
+        /** @var AccountJob $accountJob */
         $accountJob = AccountJob::where("resolved_at", null)
             ->where("failed", false)
             ->inRandomOrder()

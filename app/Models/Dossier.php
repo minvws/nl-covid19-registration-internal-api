@@ -13,22 +13,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * App\Models\Dossier
  *
  * @property string $id
+ * @property string|null $created_at
+ * @property string|null $updated_at
+ * @property string $keyid_client
+ * @property string $keyid_server
  * @property string $dossier_id
  * @property string $registration
- * @property string $keyid_server
- * @property string $keyid_client
  * @property bool $synchronised
  * @property Carbon|null $synchronised_at
- * @method static Builder|Vaccination newModelQuery()
- * @method static Builder|Vaccination newQuery()
- * @method static Builder|Vaccination query()
- * @method static Builder|Vaccination whereId($value)
- * @method static Builder|Vaccination whereDossierId($value)
- * @method static Builder|Vaccination whereRegistration($value)
- * @method static Builder|Vaccination whereKeyidClient($value)
- * @method static Builder|Vaccination whereKeyidServer($value)
- * @method static Builder|Vaccination whereSynchronisedAt($value)
- * @method static Builder|Vaccination whereSynchronised($value)
+ * @property string|null $bsn_external
+ * @method static Builder|Dossier newModelQuery()
+ * @method static Builder|Dossier newQuery()
+ * @method static Builder|Dossier query()
+ * @method static Builder|Dossier whereBsnExternal($value)
+ * @method static Builder|Dossier whereCreatedAt($value)
+ * @method static Builder|Dossier whereDossierId($value)
+ * @method static Builder|Dossier whereId($value)
+ * @method static Builder|Dossier whereKeyidClient($value)
+ * @method static Builder|Dossier whereKeyidServer($value)
+ * @method static Builder|Dossier whereRegistration($value)
+ * @method static Builder|Dossier whereSynchronised($value)
+ * @method static Builder|Dossier whereSynchronisedAt($value)
+ * @method static Builder|Dossier whereUpdatedAt($value)
  */
 class Dossier extends Model
 {
