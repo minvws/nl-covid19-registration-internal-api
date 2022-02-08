@@ -16,6 +16,7 @@ use App\Models\Traits\HasUuid;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property string $requester
+ * @property string $public_key
  * @property string $keyid_client
  * @property string $keyid_server
  * @property string $request

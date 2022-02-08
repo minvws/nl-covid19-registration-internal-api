@@ -55,8 +55,6 @@ class InspectionRequestController extends Controller
             ->where("failed", false)
             ->inRandomOrder()
             ->firstOrFail();
-        // Add the public key that will be used to encrypt the information coming back from harrie-5
-        $inspectionRequest["public_key"] = config("crypto.inspections_public_key");
         return response()->json($inspectionRequest);
     }
 
