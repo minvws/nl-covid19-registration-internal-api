@@ -1,11 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests;
 
-use App\Models\Vaccination;
 use App\Models\VaccineBatch;
-use Carbon\Carbon;
-use Faker\Factory;
 use Laravel\Lumen\Testing\DatabaseMigrations;
 use Laravel\Lumen\Testing\DatabaseTransactions;
 

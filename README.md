@@ -1,6 +1,6 @@
-# Bananie
+# nl-covid19-registration-internal-api
 
-![Code Coverage](https://stinkiewinkie.nl/badges/bananie_php_code_coverage.svg)
+![Code Coverage](https://rdobeheer.nl/badges/bananie_php_code_coverage.svg)
 
 Based on Lumen 8
 
@@ -16,7 +16,7 @@ See also [project requirements](docs/REQUIREMENTS.md).
 composer install
 cp .env.example .env
 # Change DB credentials and other settings.
-# Should have same LOCAL_KEY and APP_KEY as harrie-3 / Branie!
+# Should have same LOCAL_KEY and APP_KEY as nl-covid19-registration-web!
 ```
 
 ### Application requires HTTPS Client Certificate authentication
@@ -90,8 +90,8 @@ Word list:
 
 ## Sending notifications
 
-Sending a notification to harry-3 can be done through artisan:
+Sending a notification to nl-covid19-registration-web can be done through artisan:
 
      php artisan notification:send user@example.org '{"message": "test message"}'
      
-This will let the user logged in on harry-3 see the notification.
+This will let the user logged in on nl-covid19-registration-web see the notification.

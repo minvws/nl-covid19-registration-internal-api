@@ -1,11 +1,12 @@
 <?php
 
-    /** @var \Laravel\Lumen\Routing\Router $router */
+declare(strict_types=1);
 
-    /**
+    /*
      * Vaccinations
      */
 
+    /** @var \Laravel\Lumen\Routing\Router $router */
     $router->get('/vaccinations/unsynchronised', 'VaccinationController@unSynchronised');
     $router->get('/vaccinations/synchronised', 'VaccinationController@synchronised');
     $router->get('/vaccinations/random', 'VaccinationController@random');
@@ -59,10 +60,6 @@
     $router->post('/account_requests/entry/{id}/mark', 'AccountRequestController@markRead');
     $router->get('/account_requests/count/unsynchronised', 'AccountRequestController@unSynchronisedCount');
     $router->get('/account_requests/count/synchronised', 'AccountRequestController@synchronisedCount');
-
-    $router->get('/random/account_request', 'AccountRequestController@random'); // Legacy
-    $router->get('/account_request/{id}', 'AccountRequestController@accountRequest'); // Legacy
-    $router->post('/account_request/mark/{id}', 'AccountRequestController@markRead'); // Legacy
 
     /**
      * User

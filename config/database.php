@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Str;
 
 // Note that we try to use client-certificates for database connections as much as possible.

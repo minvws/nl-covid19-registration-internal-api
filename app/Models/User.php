@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Models\Traits\Encrypted;
@@ -32,6 +34,7 @@ use App\Providers\TwoFactorAuthenticationProvider;
  * @method static Builder|User newModelQuery()
  * @method static Builder|User newQuery()
  * @method static Builder|User query()
+ * @method static Builder|User whereActive($value)
  * @method static Builder|User whereCreatedAt($value)
  * @method static Builder|User whereCurrentTeamId($value)
  * @method static Builder|User whereEmail($value)
@@ -127,5 +130,33 @@ class User extends Model
     public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
+    }
+
+    /**
+     * @return HasMany
+     */
+    public function createdUsers(): HasMany
+    {
+        return $this->hasMany(User::class, 'created_by');
+    }
+
+    /**
+     * @return Builder|\Illuminate\Database\Query\Builder
+     */
+    public function users()
+    {
+        $queryBuilder = static::query()
+            ->select()
+            ->from($this->table);
+
+        if ($this->organisation_id) {
+            $queryBuilder->where(function ($subQuery) {
+                $subQuery->where('created_by', $this->id)->orWhere('organisation_id', $this->organisation_id);
+            });
+        } else {
+            $queryBuilder = $queryBuilder->where('created_by', $this->id);
+        }
+
+        return $queryBuilder;
     }
 }

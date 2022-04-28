@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Exception;
@@ -206,6 +208,15 @@ class UserController extends Controller
 
         $user->active = false;
         $user->save();
+
+        // Deactivate all underlying users if this user is an admin
+        if ($user->is_admin) {
+            foreach ($user->createdUsers()->where('active', true)->get() as $createdUser) {
+                /** @var User $createdUser */
+                $createdUser->active = false;
+                $createdUser->save();
+            }
+        }
 
         Log::info("deactivated user " . $user->id);
 

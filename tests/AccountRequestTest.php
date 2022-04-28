@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests;
 
 use App\Models\AccountRequest;
@@ -26,22 +28,9 @@ class AccountRequestTest extends TestCase
     public function testAccountRequestNotExisting()
     {
         $faker = Factory::create();
-        $this->withoutMiddleware()->get('/account_request/' . $faker->uuid);
+        $this->withoutMiddleware()->get('/account_requests/entry/' . $faker->uuid);
         $this->response->assertStatus(404);
     }
-
-//    /**
-//     * A simple get.
-//     *
-//     * @return void
-//     */
-//    public function testAccountRequestNotValidUUID()
-//    {
-//        $this->expectException(Illuminate\Database\QueryException::class);
-//        $faker = Faker\Factory::create();
-//        $this->withoutMiddleware()->get('/account_request/'. $faker->uuid . '1');
-//        $this->response->assertStatus(500);
-//    }
 
     /**
      * A simple get.
@@ -50,7 +39,7 @@ class AccountRequestTest extends TestCase
      */
     public function testRandomAccountRequestNotExisting()
     {
-        $this->withoutMiddleware()->get('/random/account_request/');
+        $this->withoutMiddleware()->get('/account_requests/random');
         $this->response->assertStatus(404);
     }
 
@@ -64,7 +53,7 @@ class AccountRequestTest extends TestCase
         AccountRequest::factory()->create();
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
-        $this->withoutMiddleware()->get('/account_request/' . $accountRequest->id);
+        $this->withoutMiddleware()->get('/account_requests/entry/' . $accountRequest->id);
         $data = json_decode($this->response->getContent());
         $this->assertEquals($accountRequest->id, $data->id);
         $this->assertEquals($accountRequest->registration, $data->registration);
@@ -84,7 +73,7 @@ class AccountRequestTest extends TestCase
         AccountRequest::factory()->create();
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
-        $this->withoutMiddleware()->get('/random/account_request');
+        $this->withoutMiddleware()->get('/account_requests/random');
         $data = json_decode($this->response->getContent());
         $this->assertEquals($accountRequest->id, $data->id);
         $this->assertEquals($accountRequest->registration, $data->registration);
@@ -105,7 +94,7 @@ class AccountRequestTest extends TestCase
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
         $this->assertNull($accountRequest->synchronised_at);
-        $this->withoutMiddleware()->get('/account_request/' . $accountRequest->id);
+        $this->withoutMiddleware()->get('/account_requests/entry/' . $accountRequest->id);
         $accountRequest = AccountRequest::findOrFail($accountRequest->id);
         $this->assertNull($accountRequest->synchronised_at);
         $this->assertFalse($accountRequest->synchronised);
@@ -122,7 +111,7 @@ class AccountRequestTest extends TestCase
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
         $this->assertNull($accountRequest->synchronised_at);
-        $this->withoutMiddleware()->post('/account_request/mark/' . $accountRequest->id);
+        $this->withoutMiddleware()->post('/account_requests/entry/' . $accountRequest->id . '/mark');
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $accountRequest = AccountRequest::findOrFail($accountRequest->id);
         $this->assertTrue($accountRequest->synchronised);
@@ -141,7 +130,7 @@ class AccountRequestTest extends TestCase
     public function testMarkAccountRequestNotExisting()
     {
         $faker = Factory::create();
-        $this->withoutMiddleware()->post('/account_request/mark/' . $faker->uuid);
+        $this->withoutMiddleware()->post('/account_requests/entry/' . $faker->uuid . '/mark');
         $this->response->assertStatus(404);
     }
 
@@ -158,7 +147,7 @@ class AccountRequestTest extends TestCase
         ]);
         /** @var AccountRequest $vacination */
         $accountRequest = AccountRequest::firstOrFail();
-        $this->withoutMiddleware()->post('/account_request/mark/' . ($accountRequest->id));
+        $this->withoutMiddleware()->post('/account_requests/entry/' . ($accountRequest->id) . '/mark');
         $this->response->assertStatus(409);
     }
 }

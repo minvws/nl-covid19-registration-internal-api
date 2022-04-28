@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests;
 
 use App\Models\UserNotification;
 use App\Models\User;
 use Carbon\Carbon;
 use Faker\Factory;
-use Illuminate\Support\Facades\Crypt;
 use Laravel\Lumen\Testing\DatabaseMigrations;
 use Laravel\Lumen\Testing\DatabaseTransactions;
 
