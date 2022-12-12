@@ -2,14 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Tests\Feature;
 
 use App\Models\UserNotification;
 use App\Models\User;
 use Carbon\Carbon;
 use Faker\Factory;
-use Laravel\Lumen\Testing\DatabaseMigrations;
-use Laravel\Lumen\Testing\DatabaseTransactions;
+use SodiumException;
+use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\CreatesApplication;
 
 /**
  * Class UserNotificationTest.
@@ -18,8 +20,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class UserNotificationTest extends TestCase
 {
-    use DatabaseMigrations;
-    use DatabaseTransactions;
+    use CreatesApplication;
+    use RefreshDatabase;
 
     /**
      * Assert the UserNotification is targeted at a User.
@@ -43,15 +45,15 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notifications', [
+        $response = $this->withoutMiddleware()->postJson('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);
-        $this->response->assertStatus(200);
+        $response->assertStatus(200);
         $this->assertEquals(
             '{"success":true}',
-            $this->response->getContent()
+            $response->getContent()
         );
         $user = User::find($user->id);
         $this->assertNotEmpty($user->userNotifications);
@@ -74,7 +76,7 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notifications', [
+        $response = $this->withoutMiddleware()->postJson('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
@@ -83,10 +85,10 @@ class UserNotificationTest extends TestCase
             'source_filename' => 'test filename',
             'source_submitted_at' => $anHourAgo->toIso8601String(),
         ]);
-        $this->response->assertStatus(200);
+        $response->assertStatus(200);
         $this->assertEquals(
             '{"success":true}',
-            $this->response->getContent()
+            $response->getContent()
         );
         $user = User::find($user->id);
         $this->assertNotEmpty($user->userNotifications);
@@ -122,12 +124,12 @@ class UserNotificationTest extends TestCase
      */
     public function testPostNotificationNoContent(): void
     {
-        $this->withoutMiddleware()->post('/notifications');
-        $this->response->assertStatus(422);
+        $response = $this->withoutMiddleware()->postJson('/notifications');
+        $response->assertStatus(422);
         $this->assertEquals(
             '{"datetime":["Datetime is verplicht."],"registrant":["Registrant is verplicht."],' .
             '"message":["Bericht is verplicht."]}',
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 
@@ -138,15 +140,15 @@ class UserNotificationTest extends TestCase
     {
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
-        $this->withoutMiddleware()->post('/notifications', [
+        $response = $this->withoutMiddleware()->postjson('/notifications', [
             'datetime' => $anHourAgo->toISOString(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',
         ]);
-        $this->response->assertStatus(422);
+        $response->assertStatus(422);
         $this->assertEquals(
             '{"datetime":["Datetime moet een geldig datum formaat bevatten."]}',
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 
@@ -158,15 +160,15 @@ class UserNotificationTest extends TestCase
         $faker = Factory::create();
         User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
-        $this->withoutMiddleware()->post('/notifications', [
+        $response = $this->withoutMiddleware()->postJson('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $faker->unique()->email,
             'message' => 'This is a test message!',
         ]);
-        $this->response->assertStatus(422);
+        $response->assertStatus(422);
         $this->assertEquals(
             '{"registrant":["Registrant bestaat niet."]}',
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 
@@ -180,7 +182,7 @@ class UserNotificationTest extends TestCase
         $user = User::factory()->create();
         $anHourAgo = Carbon::now()->subHour();
         $anHourAgo->microsecond = 0;
-        $this->withoutMiddleware()->post('/notifications', [
+        $this->withoutMiddleware()->postJson('/notifications', [
             'datetime' => $anHourAgo->toIso8601String(),
             'registrant' => $user->email,
             'message' => 'This is a test message!',

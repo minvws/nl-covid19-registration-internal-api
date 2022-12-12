@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Tests\Feature;
 
 use App\Models\UserNotification;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Hash;
-use Laravel\Lumen\Testing\DatabaseMigrations;
-use Laravel\Lumen\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\CreatesApplication;
+use Tests\TestCase;
 
 /**
  * Class UserTest.
@@ -18,8 +19,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class UserTest extends TestCase
 {
-    use DatabaseMigrations;
-    use DatabaseTransactions;
+    use CreatesApplication;
+    use RefreshDatabase;
 
     /**
      * Assert the User can have UserNotifications.
@@ -51,14 +52,14 @@ class UserTest extends TestCase
     public function testRegisterAdminUser(): void
     {
         $this->assertEquals(0, User::count());
-        $this->withoutMiddleware()
-            ->post('/user', [
+        $response = $this->withoutMiddleware()
+            ->postJson('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
                 'is_admin' => true,
             ]);
-        $this->response->assertStatus(200);
-        $data = json_decode($this->response->getContent());
+        $response->assertStatus(200);
+        $data = json_decode($response->getContent());
         $this->assertObjectHasAttribute('initial_password', $data);
         $this->assertObjectHasAttribute('otp_url', $data);
 
@@ -78,15 +79,15 @@ class UserTest extends TestCase
     public function testRegisterAuditorUser(): void
     {
         $this->assertEquals(0, User::count());
-        $this->withoutMiddleware()
-            ->post('/user', [
+        $response = $this->withoutMiddleware()
+            ->postJson('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
                 'is_auditor' => true,
                 'is_admin' => false,
             ]);
-        $this->response->assertStatus(200);
-        $data = json_decode($this->response->getContent());
+        $response->assertStatus(200);
+        $data = json_decode($response->getContent());
         $this->assertObjectHasAttribute('initial_password', $data);
         $this->assertObjectHasAttribute('otp_url', $data);
 
@@ -105,13 +106,13 @@ class UserTest extends TestCase
      */
     public function test2faUrl(): void
     {
-        $this->withoutMiddleware()
-            ->post('/user', [
+        $response = $this->withoutMiddleware()
+            ->postJson('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
                 'is_admin' => true,
             ]);
-        $data = json_decode($this->response->getContent());
+        $data = json_decode($response->getContent());
         $this->assertStringStartsWith('otpauth://totp/', $data->otp_url);
         $this->assertStringContainsString('?secret=', $data->otp_url);
         $this->assertStringContainsString('&issuer=', $data->otp_url);
@@ -125,13 +126,13 @@ class UserTest extends TestCase
      */
     public function testPasswordNotEmpty(): void
     {
-        $this->withoutMiddleware()
-            ->post('/user', [
+        $response = $this->withoutMiddleware()
+            ->postJson('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
                 'is_admin' => true,
             ]);
-        $data = json_decode($this->response->getContent());
+        $data = json_decode($response->getContent());
         $this->assertGreaterThan(16, strlen($data->initial_password));
     }
 

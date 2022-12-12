@@ -6,6 +6,9 @@ use App\Models\VaccineBatch;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<VaccineBatch>
+ */
 class VaccineBatchFactory extends Factory
 {
     /**

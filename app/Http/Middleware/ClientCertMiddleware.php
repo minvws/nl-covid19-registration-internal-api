@@ -8,9 +8,7 @@ use Closure;
 use Illuminate\Http\Request;
 
 /**
- * Class ClientCertMiddleware. This wil check for a client TLS certificate from the caller and see
- * if it mathes the correct client common name. This ensures authentication between this API and
- * clients.
+ * Class ClientCertMiddleware. This wil check for ANY client TLS certificate from the caller
  *
  * @package App\Http\Middleware
  * @author annejan@noprotocol.nl
@@ -24,11 +22,15 @@ class ClientCertMiddleware
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next, string ...$clients)
     {
         // HTTPS only
         if (!$request->secure()) {
             abort(403);
+        }
+
+        if (!config('cert.use_client_certs', true)) {
+            return $next($request);
         }
 
         // Make sure client SSL cert verification succeeded
@@ -44,10 +46,16 @@ class ClientCertMiddleware
             abort(412, $msg);
         }
 
-        // Make sure we got a correct name in the certificate
-        if ($request->server('SSL_CLIENT_S_DN') !== env('H5_CLIENT_CN')) {
-            abort(401);
+        foreach ($clients as $client) {
+            if (! isset(config('cert.clients')[$client])) {
+                continue;
+            }
+
+            if ($request->server('SSL_CLIENT_S_DN') === config('cert.clients')[$client]) {
+                return $next($request);
+            }
         }
-        return $next($request);
+
+        abort(401);
     }
 }

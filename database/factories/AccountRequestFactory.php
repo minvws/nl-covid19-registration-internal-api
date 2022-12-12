@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\AccountRequest;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<AccountRequest>
+ */
 class AccountRequestFactory extends Factory
 {
     /**

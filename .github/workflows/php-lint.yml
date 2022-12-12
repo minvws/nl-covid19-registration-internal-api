@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.0', '8.1', '8.2' ]
     steps:
       - uses: actions/checkout@v2
       - uses: actions/cache@v2
@@ -51,7 +51,7 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.0', '8.1', '8.2' ]
 
   php-linting-stan:
     needs:
@@ -75,5 +75,28 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.0', '8.1', '8.2' ]
 
+  php-linting-psalm:
+    needs:
+      - composer-install
+    runs-on: ubuntu-20.04
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/cache@v2
+        with:
+          path: vendor/
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Install PHP
+        uses: shivammathur/setup-php@master
+        with:
+          php-version: ${{ matrix.php-versions }}
+      - name: Copy .env
+        run: cp -n .env.example .env
+      - name: Static analysis with psalm
+        run: vendor/bin/psalm
+    strategy:
+      max-parallel: 3
+      matrix:
+        php-versions: ['8.0', '8.1' ]

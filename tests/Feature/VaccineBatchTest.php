@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Tests\Feature;
 
 use App\Models\VaccineBatch;
-use Laravel\Lumen\Testing\DatabaseMigrations;
-use Laravel\Lumen\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\CreatesApplication;
+use Tests\TestCase;
 
 /**
  * Class VaccineBatchTest
@@ -15,8 +16,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class VaccineBatchTest extends TestCase
 {
-    use DatabaseMigrations;
-    use DatabaseTransactions;
+    use CreatesApplication;
+    use RefreshDatabase;
 
     /**
      * A simple listing.
@@ -25,11 +26,11 @@ class VaccineBatchTest extends TestCase
      */
     public function testBatchListingEmpty()
     {
-        $this->withoutMiddleware()->get('/vaccine-batches');
-        $this->response->assertStatus(200);
+        $response = $this->withoutMiddleware()->get('/vaccine-batches');
+        $response->assertStatus(200);
         $this->assertEquals(
             "[]",
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 
@@ -41,11 +42,11 @@ class VaccineBatchTest extends TestCase
     public function testVaccinationsListing()
     {
         VaccineBatch::factory()->create();
-        $this->withoutMiddleware()->get('/vaccine-batches');
+        $response = $this->withoutMiddleware()->get('/vaccine-batches');
         /** @var VaccineBatch $vacination */
         $batch = VaccineBatch::first();
 
-        $retrievedItems = json_decode($this->response->getContent(), true);
+        $retrievedItems = json_decode($response->getContent(), true);
         $this->assertEquals($retrievedItems[0]['hpk_code'], $batch->hpk_code);
         $this->assertEquals($retrievedItems[0]['lot_number'], $batch->lot_number);
         $this->assertEquals($retrievedItems[0]['product_name'], $batch->product_name);
@@ -62,19 +63,19 @@ class VaccineBatchTest extends TestCase
         /** @var VaccineBatch $vacination */
         $batch = VaccineBatch::factory()->create();
 
-        $this->withoutMiddleware()->post('/vaccine-batches', [
+        $response = $this->withoutMiddleware()->postJson('/vaccine-batches', [
             'hpk_code' => $batch->hpk_code,
         ]);
-        $this->response->assertStatus(422);
+        $response->assertStatus(422);
 
-        $this->withoutMiddleware()->post('/vaccine-batches', [
+        $response = $this->withoutMiddleware()->postJson('/vaccine-batches', [
             'hpk_code' => $batch->hpk_code,
             'lot_number' => (string)$batch->lot_number,
             'product_name' => $batch->product_name,
             'entry_date' => $batch->entry_date->toIso8601String(),
             'expiration_date' => $batch->expiration_date->toIso8601String(),
         ]);
-        $this->response->assertStatus(200);
+        $response->assertStatus(200);
 
         $backreadBatch = VaccineBatch::latest()->first();
         $this->assertEquals($backreadBatch->hpk_code, $batch->hpk_code);

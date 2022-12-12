@@ -9,6 +9,7 @@ use App\Models\UserNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -26,7 +27,7 @@ class UserNotificationController extends Controller
      */
     public function create(Request $request): JsonResponse
     {
-        $this->validate($request, [
+        $validator = Validator::make($request->all(), [
             'datetime' => 'required|date_format:Y-m-d\TH:i:sP',
             'registrant' => 'required|email|exists:users,email',
             'message' => 'required',
@@ -35,6 +36,11 @@ class UserNotificationController extends Controller
             'source_filename' => 'nullable|string',
             'source_submitted_at' => 'nullable|date_format:Y-m-d\TH:i:sP',
         ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            return new JsonResponse($errors, 422);
+        }
 
         $user = User::whereEmail($request->get('registrant'))->firstOrFail();
         UserNotification::create([

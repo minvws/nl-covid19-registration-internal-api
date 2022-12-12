@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\Dossier;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<Dossier>
+ */
 class DossierFactory extends Factory
 {
     /**

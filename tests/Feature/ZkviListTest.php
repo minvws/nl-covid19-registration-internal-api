@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Tests\Feature;
 
 use App\Models\Dossier;
-use Laravel\Lumen\Testing\DatabaseMigrations;
-use Laravel\Lumen\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\CreatesApplication;
+use Tests\TestCase;
 
 /**
  * Class ZkviListTest
@@ -15,8 +16,8 @@ use Laravel\Lumen\Testing\DatabaseTransactions;
  */
 class ZkviListTest extends TestCase
 {
-    use DatabaseMigrations;
-    use DatabaseTransactions;
+    use CreatesApplication;
+    use RefreshDatabase;
 
 
     /**
@@ -26,8 +27,8 @@ class ZkviListTest extends TestCase
      */
     public function testDossiersListNotFound()
     {
-        $this->withoutMiddleware()->get('/dossiers/bsn/');
-        $this->response->assertStatus(404);
+        $response = $this->withoutMiddleware()->get('/dossiers/bsn/');
+        $response->assertStatus(404);
     }
 
     /**
@@ -39,11 +40,11 @@ class ZkviListTest extends TestCase
     {
         $fakeBsn = $this->generateFakeExternalBsn("999990007", "Voornaam", "Achternaam", "19700501");
 
-        $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
-        $this->response->assertStatus(200);
+        $response = $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
+        $response->assertStatus(200);
         $this->assertEquals(
             "[]",
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 
@@ -56,22 +57,22 @@ class ZkviListTest extends TestCase
     {
         $fakeBsn = $this->generateFakeExternalBsn("999990007", "Voornaam", "Achternaam", "19700501");
 
-        $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
-        $this->response->assertStatus(200);
+        $response = $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
+        $response->assertStatus(200);
         $this->assertEquals(
             "[]",
-            $this->response->getContent()
+            $response->getContent()
         );
         $this->assertSame(0, Dossier::count());
 
         $dossier = Dossier::factory()->create(['bsn_external' => $fakeBsn]);
         $this->assertSame(1, Dossier::count());
 
-        $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
-        $this->response->assertStatus(200);
+        $response = $this->withoutMiddleware()->get('/dossiers/bsn/' . $fakeBsn);
+        $response->assertStatus(200);
         $this->assertEquals(
             json_encode([$dossier->dossier_id]),
-            $this->response->getContent()
+            $response->getContent()
         );
     }
 

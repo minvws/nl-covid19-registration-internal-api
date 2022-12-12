@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -27,11 +28,16 @@ class OrganisationController extends Controller
      */
     public function create(Request $request): JsonResponse
     {
-        $this->validate($request, [
+        $validator = Validator::make($request->all(), [
             'id' => 'required|uuid',
             'label' => 'required|string',
             'agb_code' => 'required|string',
         ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            return new JsonResponse($errors, 422);
+        }
 
         /** @var Organisation $organisation */
         $organisation = Organisation::create([
@@ -55,10 +61,15 @@ class OrganisationController extends Controller
      */
     public function update(Request $request, string $id): JsonResponse
     {
-        $this->validate($request, [
+        $validator = Validator::make($request->all(), [
             'label' => 'required|string',
             'agb_code' => 'required|string',
         ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            return new JsonResponse($errors, 422);
+        }
 
         /** @var Organisation $organisation */
         $organisation = Organisation::findOrFail($id);
@@ -72,5 +83,25 @@ class OrganisationController extends Controller
         return response()->json([
             'success' => true
         ]);
+    }
+
+    public function list(): JsonResponse
+    {
+        $organisations = Organisation::all();
+
+        $data = [];
+        foreach ($organisations as $organisation) {
+            $data[] = $this->toJson($organisation);
+        }
+
+        return response()->json($data);
+    }
+
+    protected function toJson(Organisation $organisation): array
+    {
+        return [
+            'agb_code' => $organisation->agb_code,
+            'label' => $organisation->label,
+        ];
     }
 }

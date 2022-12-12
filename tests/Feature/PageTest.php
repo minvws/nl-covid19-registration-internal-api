@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Tests\Feature;
+
+use Tests\TestCase;
 
 /**
  * Class PageTest
@@ -18,8 +20,8 @@ class PageTest extends TestCase
      */
     public function test401Frontpage()
     {
-        $this->get('/');
-        $this->response->assertStatus(403);
+        $response = $this->get('/vaccine-batches');
+        $response->assertStatus(403);
     }
 
     /**
@@ -29,7 +31,7 @@ class PageTest extends TestCase
      */
     public function test404Frontpage()
     {
-        $this->withoutMiddleware()->get('/');
-        $this->response->assertStatus(404);
+        $response = $this->withoutMiddleware()->get('/not-exists');
+        $response->assertStatus(404);
     }
 }

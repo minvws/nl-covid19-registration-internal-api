@@ -4,20 +4,12 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use Laravel\Lumen\Application;
-use Laravel\Lumen\Testing\TestCase as BaseTestCase;
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use SodiumException;
 
 abstract class TestCase extends BaseTestCase
 {
-    /**
-     * Creates the application.
-     *
-     * @return Application
-     */
-    public function createApplication()
-    {
-        return require __DIR__ . '/../bootstrap/app.php';
-    }
+    use CreatesApplication;
 
     /**
      * Decrypt data encrypted by App\Models\Traits\Encrypted

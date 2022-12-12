@@ -5,9 +5,13 @@ namespace Database\Factories;
 use App\Models\Model;
 use App\Models\User;
 use App\Models\UserNotification;
+use App\Models\VaccineBatch;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<UserNotification>
+ */
 class UserNotificationFactory extends Factory
 {
     /**

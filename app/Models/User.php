@@ -25,10 +25,15 @@ use App\Providers\TwoFactorAuthenticationProvider;
  * @property bool $onboarded
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property Carbon|null $email_verified_at
+ * @property Carbon|null $password_updated_at
+ * @property Carbon|null $last_login_at
  * @property bool $synchronised
  * @property Carbon|null $synchronised_at
  * @property int|null $created_by
  * @property bool $active
+ * @property string|null $organisation_id
+ * @property string $two_factor_secret
  * @property-read Collection|UserNotification[] $userNotifications
  * @property-read int|null $user_notifications_count
  * @method static Builder|User newModelQuery()
@@ -63,6 +68,8 @@ class User extends Model
         'is_admin',
         'is_auditor',
         'organisation_id',
+        'is_active',
+        'agbcode',
     ];
 
     /**
@@ -102,7 +109,7 @@ class User extends Model
         return app(TwoFactorAuthenticationProvider::class)->qrCodeUrl(
             config('app.name'),
             substr($this->email, 0, (int)strpos($this->email, '@')),
-            decrypt((string)$this->two_factor_secret)
+            decrypt($this->two_factor_secret)
         );
     }
 
@@ -143,7 +150,7 @@ class User extends Model
     /**
      * @return Builder|\Illuminate\Database\Query\Builder
      */
-    public function users()
+    public function users(): Builder|\Illuminate\Database\Query\Builder
     {
         $queryBuilder = static::query()
             ->select()

@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.0', '8.1', '8.2' ]
     steps:
       - uses: actions/checkout@v2
       - uses: actions/cache@v2
@@ -39,7 +39,7 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.0', '8.1' , '8.2' ]
 
     services:
       postgres:
@@ -79,16 +79,3 @@ jobs:
         LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
         APP_KEY: base64:l/EfeUNfmWszHz1k7ACnD2gAxF3Ppyt0h12sA3cD80g=
       run: vendor/bin/phpunit --coverage-clover bananie_php_clover.xml
-
-    - name: Generate badge svg
-      run: vendor/bin/php-coverage-badger bananie_php_clover.xml bananie_php_code_coverage.svg
-    - name: Copy code coverage to reporting server
-      # This uploads _two_ files because it looks like this software doesn't understand one and is not tested for it.
-      uses: appleboy/scp-action@master
-      with:
-        host: ${{ secrets.reporting_ssh_host }}
-        username: ${{ secrets.reporting_ssh_user }}
-        key: ${{ secrets.reporting_ssh_key }}
-        port: "22"
-        source: "bananie_php_code_coverage.svg,README.md"
-        target: "~/html/badges/"

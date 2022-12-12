@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Models\InspectionRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -26,10 +27,15 @@ class InspectionRequestController extends Controller
      */
     public function update(Request $request): JsonResponse
     {
-        $this->validate($request, [
+        $validator = Validator::make($request->all(), [
             'id' => 'required|string',
             'payload' => 'required',
         ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            return new JsonResponse($errors, 422);
+        }
 
         $inspectionRequest = InspectionRequest::whereId($request->get('id'))
             ->firstOrFail();

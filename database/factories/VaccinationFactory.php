@@ -3,8 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Vaccination;
+use App\Models\VaccineBatch;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * @extends Factory<Vaccination>
+ */
 class VaccinationFactory extends Factory
 {
     /**

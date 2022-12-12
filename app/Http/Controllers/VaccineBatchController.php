@@ -8,6 +8,7 @@ use App\Models\VaccineBatch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -25,13 +26,18 @@ class VaccineBatchController extends Controller
      */
     public function add(Request $request): JsonResponse
     {
-        $this->validate($request, [
+        $validator = Validator::make($request->all(), [
             'hpk_code' => 'required|string',
             'product_name' => 'required|string',
             'lot_number' => 'required|string',
             'entry_date' => 'required',
             'expiration_date' => 'required',
         ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            return new JsonResponse($errors, 422);
+        }
 
         $existing = VaccineBatch::where('lot_number', $request->get('lot_number'))->first();
         if ($existing) {

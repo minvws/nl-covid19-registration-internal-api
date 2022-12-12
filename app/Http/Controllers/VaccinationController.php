@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Models\Vaccination;
 use Illuminate\Http\JsonResponse;
 use Carbon\Carbon;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
 
 /**
