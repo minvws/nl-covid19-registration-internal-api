@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AccountJobController;
 use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\AuditTrailRequestController;
 use App\Http\Controllers\InspectionRequestController;
@@ -56,6 +57,10 @@ Route::middleware('cn:h5')->group(function () {
     Route::get('/dossiers/count/synchronised', [ZkviController::class, 'synchronisedCount']);
     Route::get('/dossiers/list/unsynchronised', [ZkviController::class, 'unSynchronisedList']);
     Route::get('/dossiers/bsn/{bsn}', [ZkviController::class, 'listByBsn']);
+
+
+    Route::get('/user/account_jobs', [UserController::class, 'getRandomAccountJob']);
+    Route::post('/user/account_jobs', [UserController::class, 'resolveAccountJob']);
 });
 
 
@@ -66,7 +71,6 @@ Route::middleware('cn:h6')->group(function () {
     Route::get('/account_requests/random', [AccountRequestController::class, 'random']);
     Route::get('/account_requests/entry/{id}', [AccountRequestController::class, 'accountRequest']);
     Route::post('/account_requests/entry/{id}/mark', [AccountRequestController::class, 'markRead']);
-    Route::get('/account_requests/count/unsynchronised', [AccountRequestController::class, 'unSynchronisedCount']);
     Route::get('/account_requests/count/synchronised', [AccountRequestController::class, 'synchronisedCount']);
 
     /**
@@ -92,11 +96,22 @@ Route::middleware(['cn:h13,h6'])->group(function () {
 });
 
 Route::middleware(['cn:h13'])->group(function () {
+    Route::get('/account_jobs', [AccountJobController::class, 'list']);
+    Route::get('/account_jobs/history', [AccountJobController::class, 'listHistory']);
+    Route::post('/account_jobs/entry/{id}/accept', [AccountJobController::class, 'accept']);
+    Route::post('/account_jobs/entry/{id}/reject', [AccountJobController::class, 'reject']);
+    Route::get('/account_jobs/entry/{id}', [AccountJobController::class, 'entry']);
+    Route::delete('/account_jobs/entry/{id}', [AccountJobController::class, 'delete']);
+});
+
+Route::middleware(['cn:h13'])->group(function () {
     Route::get('/users', [UserController::class, 'list']);
     Route::get('/user/{email}', [UserController::class, 'fetch']);
     Route::post('/user/{email}', [UserController::class, 'update']);
 
     Route::get('/organisations', [OrganisationController::class, 'list']);
+
+    Route::get('/account_requests', [AccountRequestController::class, 'list']);
 });
 
 Route::middleware('cn:h5,h6,h13')->group(function () {
@@ -105,4 +120,8 @@ Route::middleware('cn:h5,h6,h13')->group(function () {
      */
     Route::get('/vaccine-batches', [VaccineBatchController::class, 'list']);
     Route::post('/vaccine-batches', [VaccineBatchController::class, 'add']);
+});
+
+Route::middleware('cn:h5,h6')->group(function () {
+    Route::get('/account_requests/count/unsynchronised', [AccountRequestController::class, 'unSynchronisedCount']);
 });
