@@ -73,12 +73,6 @@ Route::middleware('cn:h6')->group(function () {
     Route::post('/account_requests/entry/{id}/mark', [AccountRequestController::class, 'markRead']);
     Route::get('/account_requests/count/synchronised', [AccountRequestController::class, 'synchronisedCount']);
 
-    /**
-     * Organisation
-     */
-    Route::post('/organisation', [OrganisationController::class, 'create']);
-    Route::post('/organisation/entry/{id}', [OrganisationController::class, 'update']);
-
     Route::post('/user/2fa-reset', [UserController::class, 'mfareset']);
 
     /**
@@ -93,6 +87,9 @@ Route::middleware(['cn:h13,h6'])->group(function () {
     Route::post('/user/reset', [UserController::class, 'reset']);
     Route::post('/user/activate', [UserController::class, 'activate']);
     Route::post('/user/deactivate', [UserController::class, 'deactivate']);
+
+    Route::post('/organisation', [OrganisationController::class, 'create']);
+    Route::post('/organisation/entry/{id}', [OrganisationController::class, 'update']);
 });
 
 Route::middleware(['cn:h13'])->group(function () {
@@ -102,9 +99,7 @@ Route::middleware(['cn:h13'])->group(function () {
     Route::post('/account_jobs/entry/{id}/reject', [AccountJobController::class, 'reject']);
     Route::get('/account_jobs/entry/{id}', [AccountJobController::class, 'entry']);
     Route::delete('/account_jobs/entry/{id}', [AccountJobController::class, 'delete']);
-});
 
-Route::middleware(['cn:h13'])->group(function () {
     Route::get('/users', [UserController::class, 'list']);
     Route::get('/user/{email}', [UserController::class, 'fetch']);
     Route::post('/user/{email}', [UserController::class, 'update']);

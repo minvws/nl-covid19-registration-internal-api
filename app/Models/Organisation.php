@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Traits\Encrypted;
 use App\Models\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * App\Models\Organisation
@@ -41,4 +42,19 @@ class Organisation extends Model
     protected $encrypted = [
         'label',
     ];
+
+    public function allUsers(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class)->where('is_admin', false);
+    }
+
+    public function admins(): HasMany
+    {
+        return $this->hasMany(User::class)->where('is_admin', true);
+    }
 }

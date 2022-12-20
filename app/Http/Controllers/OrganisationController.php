@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Organisation;
+use App\Models\User;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -74,9 +75,17 @@ class OrganisationController extends Controller
         /** @var Organisation $organisation */
         $organisation = Organisation::findOrFail($id);
 
+        $agbChanged = ($organisation->agb_code != $request->get('agb_code'));
+
         $organisation->label = $request->get('label');
         $organisation->agb_code = $request->get('agb_code');
         $organisation->save();
+
+        if ($agbChanged) {
+            // Make sure we update the timestamp of all users that have this agb_code, this is to make sure
+            // a next sync of VIEP will fetch the new agb-code from those users.
+            User::where(['organisation_id' => $organisation->id])->update(['updated_at' => now()]);
+        }
 
         Log::info("updated organisation " . $organisation->id);
 
@@ -100,8 +109,11 @@ class OrganisationController extends Controller
     protected function toJson(Organisation $organisation): array
     {
         return [
+            'id' => $organisation->id,
             'agb_code' => $organisation->agb_code,
             'label' => $organisation->label,
+            'user_count' => $organisation->users()->count(),
+            'admin_count' => $organisation->admins()->count(),
         ];
     }
 }
