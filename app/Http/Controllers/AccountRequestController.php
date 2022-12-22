@@ -38,6 +38,15 @@ class AccountRequestController extends Controller
     }
 
     /**
+     * @return JsonResponse
+     */
+    public function list(): JsonResponse
+    {
+        $accountRequests = AccountRequest::whereSynchronised(false)->get();
+        return response()->json($accountRequests);
+    }
+
+    /**
      * @param string $id
      * @return JsonResponse
      */
