@@ -8,8 +8,7 @@ return [
 
     // Define the different certificates that can be used in the cn: middleware
     'clients' => [
-        'h5' => env('H5_CLIENT_DN'),
-        'h6' => env('H6_CLIENT_DN'),
-        'h13' => env('H13_CLIENT_DN'),
+        'zeiko' => env('ZEIKO_CLIENT_DN'),
+        'viep' => env('VIEP_CLIENT_DN'),
     ]
 ];
