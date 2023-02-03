@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -29,21 +30,22 @@ class VaccineBatchController extends Controller
         $validator = Validator::make($request->all(), [
             'hpk_code' => 'required|string',
             'product_name' => 'required|string',
-            'lot_number' => 'required|string',
+            'lot_number' => [
+                'required',
+                'string',
+                Rule::unique(VaccineBatch::class)->where(function ($query) use ($request) {
+                    return $query
+                        ->where('lot_number', $request->lot_number)
+                        ->where('hpk_code', $request->hpk_code);
+                })
+            ],
             'entry_date' => 'required',
             'expiration_date' => 'required',
         ]);
 
         if ($validator->fails()) {
             $errors = $validator->errors();
-            return new JsonResponse($errors, 422);
-        }
-
-        $existing = VaccineBatch::where('lot_number', $request->get('lot_number'))->first();
-        if ($existing) {
-            return response()->json([
-                'success' => true
-            ]);
+            return response()->json($errors, 422);
         }
 
         VaccineBatch::create([

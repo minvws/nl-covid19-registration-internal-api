@@ -61,7 +61,7 @@ class VaccineBatchTest extends TestCase
     public function testAddBatch()
     {
         /** @var VaccineBatch $vacination */
-        $batch = VaccineBatch::factory()->create();
+        $batch = VaccineBatch::factory()->make();
 
         $response = $this->withoutMiddleware()->postJson('/vaccine-batches', [
             'hpk_code' => $batch->hpk_code,

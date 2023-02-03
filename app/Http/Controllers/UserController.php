@@ -9,6 +9,7 @@ use App\Models\AccountJob;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Providers\TwoFactorAuthenticationProvider;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -160,18 +161,26 @@ class UserController extends Controller
 
     public function fetch(string $email): JsonResponse
     {
-        $user = User::whereEmail($email)->firstOrFail();
+        try {
+            $user = User::whereEmail($email)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['msg' => 'User not found'], 422);
+        }
 
         return new JsonResponse($this->toJson($user));
     }
 
     public function update(Request $request, string $email): JsonResponse
     {
-        $user = User::whereEmail($email)->firstOrFail();
+        try {
+            $user = User::whereEmail($email)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['msg' => 'User not found'], 422);
+        }
 
         $validator = Validator::make($request->all(), [
             'name' => 'required|string',
-            'is_admin' => 'required',
+            'is_admin' => 'required|bool',
             'is_auditor' => 'bool',
             'agb_code' => 'string|nullable',
             'password' => 'string|nullable',
@@ -210,19 +219,26 @@ class UserController extends Controller
 
         Log::info("updated user " . $user->id);
 
-        return new JsonResponse([], 200);
+        return new JsonResponse(['success' => true]);
     }
 
     /**
      * @param Request $request
+     * @param string  $email
+     *
      * @return JsonResponse
      * @throws ValidationException
      * @throws Exception
      */
-    public function reset(Request $request): JsonResponse
+    public function reset(Request $request, string $email): JsonResponse
     {
+        try {
+            $user = User::whereEmail($email)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['msg' => 'User not found'], 422);
+        }
+
         $validator = Validator::make($request->all(), [
-            'user_email' => 'required|exists:users,email',
             'password' => 'nullable|string',
             'two_factor_secret' => 'nullable|string',
         ]);
@@ -232,14 +248,7 @@ class UserController extends Controller
             return new JsonResponse($errors, 422);
         }
 
-        /** @var User|null $user */
-        $user = User::where("email", $request->user_email)->first();
-        if (is_null($user)) {
-            return response()->json(['msg' => 'Invalid payload'], 422);
-        }
-
         // Save twofactor (should always be set, or generate new one if not set)
-
         if ($request->has('two_factor_secret')) {
             $twoFactorSecret = $request->get('two_factor_secret');
         } else {
@@ -316,26 +325,19 @@ class UserController extends Controller
     }
 
     /**
-     * @param Request $request
+     * @param string  $email
+     *
      * @return JsonResponse
      * @throws ValidationException
      * @throws Exception
      */
-    public function activate(Request $request): JsonResponse
+    public function activate(string $email): JsonResponse
     {
-        $validator = Validator::make($request->all(), [
-            'user_email' => 'required|exists:users,email',
-        ]);
-
-        if ($validator->fails()) {
-            $errors = $validator->errors();
-            return new JsonResponse($errors, 422);
-        }
-
-        /** @var User|null $user */
-        $user = User::where("email", $request->user_email)->first();
-        if (is_null($user)) {
-            return response()->json(['msg' => 'Invalid payload'], 422);
+        try {
+            /** @var User $user */
+            $user = User::whereEmail($email)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['msg' => 'User not found'], 422);
         }
 
         $user->active = true;
@@ -347,27 +349,19 @@ class UserController extends Controller
     }
 
     /**
-     * @param Request $request
+     * @param string  $email
+     *
      * @return JsonResponse
      * @throws ValidationException
      * @throws Exception
      */
-    public function deactivate(Request $request): JsonResponse
+    public function deactivate(string $email): JsonResponse
     {
-        $validator = Validator::make($request->all(), [
-            'user_email' => 'required|exists:users,email',
-        ]);
-
-        if ($validator->fails()) {
-            $errors = $validator->errors();
-            return new JsonResponse($errors, 422);
-        }
-
-
-        /** @var User|null $user */
-        $user = User::where("email", $request->user_email)->first();
-        if (is_null($user)) {
-            return response()->json(['msg' => 'Invalid payload'], 422);
+        try {
+            /** @var User $user */
+            $user = User::whereEmail($email)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['msg' => 'User not found'], 422);
         }
 
         $user->active = false;

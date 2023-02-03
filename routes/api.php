@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\AccountJobController;
 use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\AuditTrailRequestController;
+use App\Http\Controllers\GeneralNotificationController;
 use App\Http\Controllers\InspectionRequestController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\RegistrantController;
@@ -90,9 +91,9 @@ Route::middleware('cn:viep')->group(function () {
 
 Route::middleware('cn:zeiko,viep')->group(function () {
     Route::post('/user', [UserController::class, 'create']);
-    Route::post('/user/activate', [UserController::class, 'activate']);
-    Route::post('/user/deactivate', [UserController::class, 'deactivate']);
-    Route::post('/user/reset', [UserController::class, 'reset']);
+    Route::post('/user/{email}/activate', [UserController::class, 'activate']);
+    Route::post('/user/{email}/deactivate', [UserController::class, 'deactivate']);
+    Route::post('/user/{email}/reset', [UserController::class, 'reset']);
 
     Route::get('/users', [UserController::class, 'list']);
 
@@ -100,4 +101,8 @@ Route::middleware('cn:zeiko,viep')->group(function () {
 
     Route::post('/organisation', [OrganisationController::class, 'create']);
     Route::post('/organisation/entry/{id}', [OrganisationController::class, 'update']);
+
+    Route::post('/general-notification', [GeneralNotificationController::class, 'create']);
+    Route::post('/general-notification/{id}', [GeneralNotificationController::class, 'update']);
+    Route::delete('/general-notification/{id}', [GeneralNotificationController::class, 'delete']);
 });
