@@ -286,45 +286,6 @@ class UserController extends Controller
     }
 
     /**
-     * @param Request $request
-     * @return JsonResponse
-     * @throws ValidationException
-     * @throws Exception
-     */
-    public function mfareset(Request $request): JsonResponse
-    {
-        $validator = Validator::make($request->all(), [
-            'user_email' => 'required|exists:users,id',
-        ]);
-
-        if ($validator->fails()) {
-            $errors = $validator->errors();
-            return new JsonResponse($errors, 422);
-        }
-
-        /** @var User|null $user */
-        $user = User::where("id", $request->user_id)->first();
-        if (is_null($user)) {
-            return response()->json(['msg' => 'Invalid payload'], 422);
-        }
-
-        $user->forceFill([
-            'onboarded' => true,
-            'active' => true,
-            'two_factor_secret' => encrypt($this->authenticationProvider->generateSecretKey()),
-            'two_factor_recovery_codes' => null,
-            'password_updated_at' => Carbon::now(),
-        ]);
-        $user->save();
-
-        Log::info("changed 2fa for user " . $user->id);
-
-        return response()->json([
-            'otp_url' => $user->twoFactorQrCodeUrl(),
-        ]);
-    }
-
-    /**
      * @param string  $email
      *
      * @return JsonResponse

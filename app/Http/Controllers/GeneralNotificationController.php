@@ -30,8 +30,10 @@ class GeneralNotificationController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'uuid' => 'required|string',
-            'title' => 'required|string',
-            'description' => 'required|string',
+            'title' => 'required|array',
+            'title.*' => 'string',
+            'description' => 'required|array',
+            'description.*' => 'string',
             'category' => 'required|string',
             'notification_class' => 'required|string',
             'start_date' => 'nullable|string',
@@ -75,8 +77,10 @@ class GeneralNotificationController extends Controller
     public function update(Request $request, string $uuid): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'required|string',
-            'description' => 'required|string',
+            'title' => 'required|array',
+            'title.*' => 'string',
+            'description' => 'required|array',
+            'description.*' => 'string',
             'category' => 'required|string',
             'notification_class' => 'required|string',
             'start_date' => 'nullable|string',

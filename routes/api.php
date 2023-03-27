@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AccountJobController;
 use App\Http\Controllers\AccountRequestController;
-use App\Http\Controllers\AuditTrailRequestController;
 use App\Http\Controllers\GeneralNotificationController;
-use App\Http\Controllers\InspectionRequestController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\RegistrantController;
 use App\Http\Controllers\UserController;
@@ -27,47 +25,19 @@ Route::middleware('cn:zeiko')->group(function () {
 
     Route::post('/notifications', [UserNotificationController::class, 'create']);
 
-    Route::get('/audit-trails/random', [AuditTrailRequestController::class, 'random']);
-    Route::post('/audit-trails', [AuditTrailRequestController::class, 'update']);
-
     Route::get('/dossiers/entry/{id}', [ZkviController::class, 'retrieve']);
     Route::post('/dossiers/entry/{id}/mark', [ZkviController::class, 'markRead']);
 
     Route::get('/registrants/random', [RegistrantController::class, 'random']);
     Route::post('/registrants/entry/{id}/mark', [RegistrantController::class, 'markRead']);
 
-    Route::get('/inspection-requests/random', [InspectionRequestController::class, 'random']);
-    Route::post('/inspection-requests', [InspectionRequestController::class, 'update']);
-
     Route::get('/vaccinations/random', [VaccinationController::class, 'random']);
     Route::get('/vaccinations/entry/{id}', [VaccinationController::class, 'vaccination']);
     Route::post('/vaccinations/entry/{id}/mark', [VaccinationController::class, 'markRead']);
     Route::get('/vaccinations/count/unsynchronised', [VaccinationController::class, 'unSynchronisedCount']);
 
-    // There routes are not used probably. Create a deprecation warning so we can remove them later
+    // There routes are not used, probably. Create a deprecation warning so we can remove them later
     Route::middleware('deprecated')->group(function () {
-        Route::get(
-            '/audit-trails/count/unsynchronised',
-            [AuditTrailRequestController::class, 'unSynchronisedCount']
-        );
-        Route::get('/audit-trails/count/synchronised', [AuditTrailRequestController::class, 'synchronisedCount']);
-        Route::get('/account_requests/count/synchronised', [AccountRequestController::class, 'synchronisedCount']);
-        Route::get('/dossiers/count/unsynchronised', [ZkviController::class, 'unsynchronisedCount']);
-        Route::get('/dossiers/count/synchronised', [ZkviController::class, 'synchronisedCount']);
-        Route::get('/dossiers/list/unsynchronised', [ZkviController::class, 'unSynchronisedList']);
-        Route::get('/dossiers/bsn/{bsn}', [ZkviController::class, 'listByBsn']);
-        Route::post('/user/2fa-reset', [UserController::class, 'mfareset']);
-        Route::get(
-            '/inspection-requests/count/unsynchronised',
-            [InspectionRequestController::class, 'unSynchronisedCount']
-        );
-        Route::get(
-            '/inspection-requests/count/synchronised',
-            [InspectionRequestController::class, 'synchronisedCount']
-        );
-        Route::get('/vaccinations/unsynchronised', [VaccinationController::class, 'unSynchronised']);
-        Route::get('/vaccinations/synchronised', [VaccinationController::class, 'synchronised']);
-        Route::get('/vaccinations/count/synchronised', [VaccinationController::class, 'synchronisedCount']);
     });
 });
 

@@ -19,22 +19,6 @@ use Illuminate\Support\Facades\Log;
 class VaccinationController extends Controller
 {
     /**
-     * @return JsonResponse
-     */
-    public function unSynchronised(): JsonResponse
-    {
-        return response()->json(Vaccination::whereSynchronised(false)->pluck('id'));
-    }
-
-    /**
-     * @return JsonResponse
-     */
-    public function synchronised(): JsonResponse
-    {
-        return response()->json(Vaccination::whereSynchronised(true)->pluck('id'));
-    }
-
-    /**
      * @param string $id
      * @return JsonResponse
      */
@@ -83,13 +67,5 @@ class VaccinationController extends Controller
     public function unSynchronisedCount(): JsonResponse
     {
         return response()->json(Vaccination::whereSynchronised(false)->count());
-    }
-
-    /**
-     * @return JsonResponse
-     */
-    public function synchronisedCount(): JsonResponse
-    {
-        return response()->json(Vaccination::whereSynchronised(true)->count());
     }
 }

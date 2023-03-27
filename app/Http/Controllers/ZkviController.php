@@ -48,39 +48,4 @@ class ZkviController extends Controller
             'success' => true
         ]);
     }
-
-    /**
-     * returns the number of unsynchronized dossiers
-     *
-     * @return JsonResponse
-     */
-    public function unSynchronisedCount(): JsonResponse
-    {
-        return response()->json(Dossier::whereSynchronised(false)->count());
-    }
-
-    /**
-     * returns the number of synchronized dossiers
-     *
-     * @return JsonResponse
-     */
-    public function synchronisedCount(): JsonResponse
-    {
-        return response()->json(Dossier::whereSynchronised(true)->count());
-    }
-
-    /**
-     * returns a list of unsynchronized dossiers
-     *
-     * @return JsonResponse
-     */
-    public function unSynchronisedList(): JsonResponse
-    {
-        return response()->json(Dossier::whereSynchronised(false)->pluck('dossier_id'));
-    }
-
-    public function listByBsn(string $bsn): JsonResponse
-    {
-        return response()->json(Dossier::whereBsnExternal($bsn)->pluck('dossier_id'));
-    }
 }

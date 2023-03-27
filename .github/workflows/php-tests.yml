@@ -15,8 +15,8 @@ jobs:
       matrix:
         php-versions: ['8.0', '8.1', '8.2' ]
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -53,12 +53,12 @@ jobs:
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v3
     - uses: shivammathur/setup-php@master
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: pcov, pgsql
-    - uses: actions/cache@v2
+    - uses: actions/cache@v3
       with:
         path: vendor/
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -76,6 +76,6 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
-        LOCAL_KEY: ${{ secrets.LOCAL_KEY }}
+        LOCAL_KEY: ToReaVEeZS89L+rqiJDJGjDMe0af/9bUnwbWYXnCqpU=
         APP_KEY: base64:l/EfeUNfmWszHz1k7ACnD2gAxF3Ppyt0h12sA3cD80g=
       run: vendor/bin/phpunit --coverage-clover bananie_php_clover.xml

@@ -29,7 +29,7 @@ trait Encrypted
         $value = parent::getAttribute($key);
         if (in_array($key, $this->encrypted)) {
             $decoded = json_decode(base64_decode($value));
-            if ($decoded === false) {
+            if (!$decoded) {
                 throw new DecryptException('Encoding broken.');
             }
             if ($this->getKeyHash() !== $decoded->hash) {

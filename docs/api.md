@@ -466,62 +466,6 @@ Returns a `200` on success.
 }
 ```
 
-## Inspection requests
-
-#### GET /inspection_requests/random
-Available for: zeiko
-
-Retrieves a random inspection request that has not failed.
-
-Returns a `404` when no inspection request could be found.
-
-Returns a `200` on success.
-
-```
-{
-  "id": "9ab88f40-479e-4e18-a51a-8b9d03f76948",
-  "created_at": "2023-01-30T14:21:48.000000Z",
-  "updated_at": "2023-01-30T14:21:48.000000Z",
-  "requester": "admin@admin.admin",
-  "keyid_server": "comma separated list of serial numbers from the certificates used for encryption",
-  "keyid_client": "hash of the public key used for encryption",
-  "registration": "-----BEGIN CMS-----\n....\n-----END CMS-----\n",
-  "response": null,
-  "read_at": null,
-  "resolved": false,
-  "failed": false,
-  "inspection_requests": null,
-  "public_key": ""
-}
-```
-
-#### POST /inspection_requests
-Available for: zeiko
-
-Adds the response for a given inspection request
-
-Request body:
-
-```
-{
-  "id": <uuid of request>,
-  "payload": <encrypted payload string>,
-  "is_failed": <true if the request failed, false if it succeeded>,
-}
-```
-
-Returns a `422` on validation failure.
-
-Returns a `404` if the request was not found.
-
-Returns a `200` on success.
-
-```
-{
-  'success': true
-}
-```
-
 ## Vaccinations
 
 #### GET /vaccinations/random

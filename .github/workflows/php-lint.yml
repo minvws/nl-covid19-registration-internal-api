@@ -15,8 +15,8 @@ jobs:
       matrix:
         php-versions: ['8.0', '8.1', '8.2' ]
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -36,8 +36,8 @@ jobs:
       - composer-install
     runs-on: ubuntu-20.04
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -58,8 +58,8 @@ jobs:
       - composer-install
     runs-on: ubuntu-20.04
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -82,8 +82,8 @@ jobs:
       - composer-install
     runs-on: ubuntu-20.04
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v2
+      - uses: actions/checkout@v3
+      - uses: actions/cache@v3
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -94,6 +94,8 @@ jobs:
           php-version: ${{ matrix.php-versions }}
       - name: Copy .env
         run: cp -n .env.example .env
+      - name: Generate _ide_helper file
+        run: php artisan ide-helper:generate
       - name: Static analysis with psalm
         run: vendor/bin/psalm
     strategy:

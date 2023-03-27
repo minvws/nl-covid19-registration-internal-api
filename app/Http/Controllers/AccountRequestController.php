@@ -72,12 +72,4 @@ class AccountRequestController extends Controller
     {
         return response()->json(AccountRequest::whereSynchronised(false)->count());
     }
-
-    /**
-     * @return JsonResponse
-     */
-    public function synchronisedCount(): JsonResponse
-    {
-        return response()->json(AccountRequest::whereSynchronised(true)->count());
-    }
 }
