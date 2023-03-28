@@ -50,6 +50,8 @@ class VaccineBatchTest extends TestCase
         $this->assertEquals($retrievedItems[0]['hpk_code'], $batch->hpk_code);
         $this->assertEquals($retrievedItems[0]['lot_number'], $batch->lot_number);
         $this->assertEquals($retrievedItems[0]['product_name'], $batch->product_name);
+        $this->assertEquals($retrievedItems[0]['entry_date'], $batch->entry_date->format('Y-m-d'));
+        $this->assertEquals($retrievedItems[0]['expiration_date'], $batch->expiration_date->format('Y-m-d'));
     }
 
 
@@ -72,8 +74,8 @@ class VaccineBatchTest extends TestCase
             'hpk_code' => $batch->hpk_code,
             'lot_number' => (string)$batch->lot_number,
             'product_name' => $batch->product_name,
-            'entry_date' => $batch->entry_date->toIso8601String(),
-            'expiration_date' => $batch->expiration_date->toIso8601String(),
+            'entry_date' => $batch->entry_date->format('Y-m-d'),
+            'expiration_date' => $batch->expiration_date->format('Y-m-d'),
         ]);
         $response->assertStatus(200);
 

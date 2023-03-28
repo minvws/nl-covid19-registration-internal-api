@@ -50,12 +50,12 @@ class VaccineBatch extends Model
     ];
 
     /**
-     * The attributes that should be mutated to dates.
+     * The attributes that should be cast to native types.
      *
-     * @var string[]
+     * @var array<string, string>
      */
-    protected $dates = [
-        'entry_date',
-        'expiration_date'
+    protected $casts = [
+        'entry_date' => 'date:Y-m-d',
+        'expiration_date' => 'date:Y-m-d'
     ];
 }
