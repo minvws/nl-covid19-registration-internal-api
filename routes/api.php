@@ -47,8 +47,6 @@ Route::middleware('cn:viep')->group(function () {
 
     Route::get('/organisations', [OrganisationController::class, 'list']);
 
-    Route::get('/vaccine-batches', [VaccineBatchController::class, 'list']);
-
     Route::get('/account_jobs', [AccountJobController::class, 'list']);
     Route::get('/account_jobs/history', [AccountJobController::class, 'listHistory']);
     Route::post('/account_jobs/entry/{id}/accept', [AccountJobController::class, 'accept']);
@@ -67,6 +65,7 @@ Route::middleware('cn:zeiko,viep')->group(function () {
 
     Route::get('/users', [UserController::class, 'list']);
 
+    Route::get('/vaccine-batches', [VaccineBatchController::class, 'list']);
     Route::post('/vaccine-batches', [VaccineBatchController::class, 'add']);
 
     Route::post('/organisation', [OrganisationController::class, 'create']);
