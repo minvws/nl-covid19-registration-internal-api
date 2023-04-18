@@ -76,6 +76,6 @@ jobs:
         DB_USERNAME: postgres
         DB_PASSWORD: postgres
         DB_SSLMODE: prefer
-        LOCAL_KEY: ToReaVEeZS89L+rqiJDJGjDMe0af/9bUnwbWYXnCqpU=
+        DATABASE_AT_REST_KEY: ToReaVEeZS89L+rqiJDJGjDMe0af/9bUnwbWYXnCqpU=
         APP_KEY: base64:l/EfeUNfmWszHz1k7ACnD2gAxF3Ppyt0h12sA3cD80g=
       run: vendor/bin/phpunit --coverage-clover bananie_php_clover.xml

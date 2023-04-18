@@ -21,7 +21,6 @@ use App\Providers\TwoFactorAuthenticationProvider;
  * @property string $name
  * @property string $email
  * @property bool $is_admin
- * @property bool $is_auditor
  * @property bool $onboarded
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -66,7 +65,6 @@ class User extends Model
         'email',
         'password',
         'is_admin',
-        'is_auditor',
         'organisation_id',
         'is_active',
         'agbcode',

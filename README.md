@@ -16,7 +16,7 @@ See also [project requirements](docs/REQUIREMENTS.md).
 composer install
 cp .env.example .env
 # Change DB credentials and other settings.
-# Should have same LOCAL_KEY and APP_KEY as nl-covid19-registration-web!
+# Should have same DATABASE_AT_REST_KEY and APP_KEY as nl-covid19-registration-web!
 ```
 
 ### Application requires HTTPS Client Certificate authentication

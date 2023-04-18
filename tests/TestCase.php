@@ -24,7 +24,7 @@ abstract class TestCase extends BaseTestCase
         $plain = sodium_crypto_secretbox_open(
             sodium_hex2bin($decoded->value),
             sodium_hex2bin($decoded->nonce),
-            config('crypto.local_key')
+            config('crypto.database_at_rest_key')
         );
         sodium_memzero($value);
         return $plain;

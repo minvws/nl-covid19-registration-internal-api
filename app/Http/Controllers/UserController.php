@@ -93,7 +93,6 @@ class UserController extends Controller
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'is_admin' => 'required',
-            'is_auditor' => 'bool',
             'organisation' => 'string',
             'agb_code' => 'string|nullable',
             'password' => 'string|nullable',
@@ -135,7 +134,6 @@ class UserController extends Controller
             "name" => $request->get('name'),
             "password" => Hash::make($password),
             "is_admin" => $request->is_admin,
-            "is_auditor" => $request->is_auditor ?? false,
             "organisation_id" => $orgId,
         ]);
 
@@ -181,7 +179,6 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string',
             'is_admin' => 'required|bool',
-            'is_auditor' => 'bool',
             'agb_code' => 'string|nullable',
             'password' => 'string|nullable',
             'two_factor_secret' => 'string|nullable',
@@ -196,7 +193,6 @@ class UserController extends Controller
         $user->forceFill([
             "name" => $request->get('name'),
             "is_admin" => $request->is_admin ?? false,
-            "is_auditor" => $request->is_auditor ?? false,
         ]);
 
 
@@ -411,7 +407,6 @@ class UserController extends Controller
             'email' => $user->email,
             'email_verified_at' => $user->email_verified_at,
             'is_admin' => $user->is_admin,
-            'is_auditor' => $user->is_auditor,
             'onboarded' => $user->onboarded,
             'password_updated_at' => $user->password_updated_at,
             'created_by' => $user->created_by,

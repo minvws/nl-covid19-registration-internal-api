@@ -441,7 +441,6 @@ Returns a `200` on success.
   "id": 2,
   "email": "admin@admin.admin",
   "is_admin": true,
-  "is_auditor": true,
   "created_by": null,
   "active": true
 }
@@ -547,7 +546,6 @@ Returns a `200` on success.
   "email": "brba@brba.nl",
   "email_verified_at": null,
   "is_admin": true,
-  "is_auditor": true,
   "onboarded": true,
   "password_updated_at": "2023-01-19 08:41:21",
   "created_by": null,
@@ -573,7 +571,6 @@ Request body:
 {
   "name": <required name of the user>,
   "is_admin": <boolean>,
-  "is_auditor": <boolean>,
   "agb_code": <optional agb code to set>,
   "password": <optional plaintext password to set>,
   "two_factor_secret": <optional two factor secret to set>,
@@ -604,7 +601,6 @@ Request body:
   "name": "required|string",
   "email": "required|email|unique:users,email",
   "is_admin": "required",
-  "is_auditor": "bool",
   "organisation": "string",
   "agb_code": "string|nullable",
   "password": "string|nullable",
@@ -721,7 +717,6 @@ Returns a `200` on success.
       "email": "brba@brba.nl",
       "email_verified_at": null,
       "is_admin": true,
-      "is_auditor": true,
       "onboarded": true,
       "password_updated_at": "2023-01-19 08:41:21",
       "created_by": null,
@@ -740,7 +735,6 @@ Returns a `200` on success.
       "email": "admin@admin.admin",
       "email_verified_at": null,
       "is_admin": true,
-      "is_auditor": true,
       "onboarded": true,
       "password_updated_at": "2023-01-30 14:57:06",
       "created_by": null,

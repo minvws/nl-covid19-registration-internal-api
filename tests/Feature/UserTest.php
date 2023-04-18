@@ -69,7 +69,6 @@ class UserTest extends TestCase
         $this->assertEquals('annejan@noprotocol.nl', $user->email);
         $this->assertEquals('Anne Jan Brouwer', $user->name);
         $this->assertTrue($user->is_admin);
-        $this->assertFalse($user->is_auditor);
         $this->assertTrue($user->onboarded);
     }
 
@@ -83,7 +82,6 @@ class UserTest extends TestCase
             ->postJson('/user', [
                 'email' => 'annejan@noprotocol.nl',
                 'name' => 'Anne Jan Brouwer',
-                'is_auditor' => true,
                 'is_admin' => false,
             ]);
         $response->assertStatus(200);
@@ -97,7 +95,6 @@ class UserTest extends TestCase
         $this->assertEquals('annejan@noprotocol.nl', $user->email);
         $this->assertEquals('Anne Jan Brouwer', $user->name);
         $this->assertFalse($user->is_admin);
-        $this->assertTrue($user->is_auditor);
         $this->assertTrue($user->onboarded);
     }
 
