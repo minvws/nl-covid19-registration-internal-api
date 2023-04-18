@@ -52,8 +52,8 @@ class VaccineBatchController extends Controller
             'hpk_code' => $request->get('hpk_code'),
             'product_name' => $request->get('product_name'),
             'lot_number' => $request->get('lot_number'),
-            'entry_date' => $request->get('entry_date'),
-            'expiration_date' => $request->get('expiration_date'),
+            'entry_date' => new \Carbon\Carbon($request->get('entry_date')),
+            'expiration_date' => new \Carbon\Carbon($request->get('expiration_date')),
         ]);
 
         Log::info("created new vaccine batch " . $request->get('hpk_code'));
