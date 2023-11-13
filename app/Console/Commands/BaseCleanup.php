@@ -24,8 +24,8 @@ abstract class BaseCleanup extends Command
      */
     public function handle()
     {
-        $days = strval($this->argument('days'));
-        if (! $days) {
+        $days = (int)$this->argument('days');
+        if ($days <= 0) {
             $days = 30;
         }
 

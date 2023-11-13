@@ -1,8 +1,10 @@
 # nl-covid19-registration-internal-api
 
-![Code Coverage](https://rdobeheer.nl/badges/bananie_php_code_coverage.svg)
+This project consists of the communication layer (as a HTTP API) between the 
+[nl-covid19-registration-web](https://github.com/minvws/nl-covid19-registration-web) and backend services 
+like the [nl-covid19-registration-viep](https://github.com/minvws/nl-covid19-registration-viep) 
+and the [nl-covid19-registration-backoffice](https://github.com/minvws/nl-covid19-registration-backoffice).
 
-Based on Lumen 8
 
 ## Requirements
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\AccountJobController;
 use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\GeneralNotificationController;
+use App\Http\Controllers\LogController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\RegistrantController;
 use App\Http\Controllers\UserController;
@@ -55,6 +56,8 @@ Route::middleware('cn:viep')->group(function () {
     Route::delete('/account_jobs/entry/{id}', [AccountJobController::class, 'delete']);
 
     Route::get('/account_requests', [AccountRequestController::class, 'list']);
+
+    Route::get('/logs', [LogController::class, 'retrieve']);
 });
 
 Route::middleware('cn:zeiko,viep')->group(function () {
