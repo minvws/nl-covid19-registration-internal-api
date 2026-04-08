@@ -45,12 +45,14 @@ class UserController extends Controller
 
         $users = $builder
            ->when($request->get('filter'), function ($builder, $filter) {
+               $searchTerm = '%' . $filter . '%';
                return $builder
                    ->leftJoin('organisations', 'users.organisation_id', '=', 'organisations.id')
-                   ->whereRaw('LOWER("users"."email") LIKE \'%' . strtolower($filter) . '%\'')
-                   ->orWhereRaw('LOWER("organisations"."label") LIKE \'%' . strtolower($filter) . '%\'')
-                   ->orWhereRaw('LOWER("organisations"."agb_code") LIKE \'%' . strtolower($filter) . '%\'')
-               ;
+                   ->where(static function ($query) use ($searchTerm) {
+                       $query->where('users.email', 'ILIKE', $searchTerm)
+                           ->orWhere('organisations.label', 'ILIKE', $searchTerm)
+                           ->orWhere('organisations.agb_code', 'ILIKE', $searchTerm);
+                   });
            });
 
         $since = $request->get('since', 0);

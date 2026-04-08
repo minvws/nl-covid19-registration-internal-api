@@ -46,11 +46,11 @@ class Vaccination extends Model
     public $incrementing = false;
 
     /**
-     * The attributes that should be mutated to dates.
+     * The attributes that should be cast to native types.
      *
-     * @var array
+     * @var array<string, string>
      */
-    protected $dates = [
-        'synchronised_at'
+    protected $casts = [
+        'synchronised_at' => 'datetime',
     ];
 }

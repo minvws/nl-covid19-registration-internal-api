@@ -5,13 +5,15 @@
     "license": "EUPL-1.2",
     "type": "project",
     "require": {
-        "php": "^8.0",
+        "php": "^8.2",
         "ext-json": "*",
         "ext-sodium": "*",
         "laravel/fortify": "^1.7",
-        "laravel/framework": "^9.0",
+        "laravel/framework": "^10.48",
         "laravel/sanctum": "^3.0",
-        "minvws/horsebattery-laravel": "^1.2"
+        "minvws/horsebattery-laravel": "^1.2",
+        "symfony/http-foundation": "^6.4|^7.0",
+        "symfony/process": "^6.4|^7.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
@@ -20,16 +22,16 @@
         "fakerphp/faker": "^1.9.1",
         "jaschilz/php-coverage-badger": "^2.0",
         "jorijn/laravel-security-checker": "^2.2",
+        "larastan/larastan": "^1.0|^2.0",
         "laravel/sail": "^1.0.1",
-        "laravel/tinker": "^2.5",
+        "laravel/tinker": "^3.0",
         "mockery/mockery": "^1.4.2",
         "nunomaduro/collision": "^6.1",
-        "nunomaduro/larastan": "^2.1.6",
         "phpunit/phpunit": "^9.3.3",
         "psalm/plugin-laravel": "^2.0",
         "slevomat/coding-standard": "^8.1",
-        "spatie/laravel-ignition": "^1.0",
-        "spatie/phpunit-snapshot-assertions": "^4.2",
+        "spatie/laravel-ignition": "^2.0",
+        "spatie/phpunit-snapshot-assertions": "^5.3",
         "spatie/test-time": "^1.2",
         "squizlabs/php_codesniffer": "^3.6",
         "vimeo/psalm": "^5.0"
@@ -53,7 +55,7 @@
     },
     "config": {
         "platform": {
-           "php": "8.0.2"
+           "php": "8.2"
         },
         "preferred-install": "dist",
         "sort-packages": true,

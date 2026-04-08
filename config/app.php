@@ -135,6 +135,7 @@ return [
     |
     */
 
+    // @phpstan-ignore-next-line
     'trusted_hosts' => explode(',', env('TRUSTED_HOSTS', '')),
 
     /*

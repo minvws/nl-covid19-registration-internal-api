@@ -8,15 +8,15 @@ on:
 
 jobs:
   composer-install:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
 
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1', '8.2' ]
+        php-versions: ['8.2']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -34,10 +34,10 @@ jobs:
   php-linting-psr12:
     needs:
       - composer-install
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -51,15 +51,15 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1', '8.2' ]
+        php-versions: ['8.2']
 
   php-linting-stan:
     needs:
       - composer-install
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -75,15 +75,15 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1', '8.2' ]
+        php-versions: ['8.2']
 
   php-linting-psalm:
     needs:
       - composer-install
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
         with:
           path: vendor/
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -101,4 +101,4 @@ jobs:
     strategy:
       max-parallel: 3
       matrix:
-        php-versions: ['8.0', '8.1' ]
+        php-versions: ['8.2']

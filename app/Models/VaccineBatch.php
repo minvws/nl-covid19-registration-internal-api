@@ -39,7 +39,7 @@ class VaccineBatch extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var string[]
+     * @var array<int, string>
      */
     protected $fillable = [
         'hpk_code', // HPK code according to the G-standard

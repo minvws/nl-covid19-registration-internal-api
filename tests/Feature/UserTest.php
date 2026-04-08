@@ -60,8 +60,8 @@ class UserTest extends TestCase
             ]);
         $response->assertStatus(200);
         $data = json_decode($response->getContent());
-        $this->assertObjectHasAttribute('initial_password', $data);
-        $this->assertObjectHasAttribute('otp_url', $data);
+        $this->assertObjectHasProperty('initial_password', $data);
+        $this->assertObjectHasProperty('otp_url', $data);
 
         $this->assertCount(1, User::all());
         /** @var User $user */
@@ -86,8 +86,8 @@ class UserTest extends TestCase
             ]);
         $response->assertStatus(200);
         $data = json_decode($response->getContent());
-        $this->assertObjectHasAttribute('initial_password', $data);
-        $this->assertObjectHasAttribute('otp_url', $data);
+        $this->assertObjectHasProperty('initial_password', $data);
+        $this->assertObjectHasProperty('otp_url', $data);
 
         $this->assertCount(1, User::all());
         /** @var User $user */
